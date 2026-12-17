@@ -11,3 +11,7 @@
 | 30,0–36,2 | 05 · silhueta com pontos | Passa no *lugar errado* — Os pontos quentes do corpo espalham o cheiro. — Pescoço, orelha, pulso e braço |
 | 36,2–40,6 | Resumo em chips | Salva pra não *esquecer* + 5 itens |
 | 40,6–46,3 | Encerramento padrão | Vídeo padrão de encerramento da marca + @oudclub.perfumes |
+
+## Narração (v3, voz local Kokoro pf_dora, 1,08×)
+Cada cena dura o tempo da fala; frase 2 = aparece a explicação, frase 3 = aparece o "FAÇA ASSIM".
+Escrita fonética para o TTS: EDT = "edetê", EDP = "edepê", parfum = "parfã". O motivo 4 virou "Concentração *baixa*" (a voz pronunciava mal "fraca").
