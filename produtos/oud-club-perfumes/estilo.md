@@ -1,0 +1,26 @@
+# Estilo de vídeo — Oud Club Perfumes
+
+> Vem do artefato "Padrões de vídeo Oud Club". **Substitui** o padrão Apple azul do kit: aqui o destaque é dourado.
+
+## Formato principal
+- [x] Pessoa falando para a câmera (séries "Perfume da semana", "Dúvida respondida")
+- [x] Narrado sem rosto / só animação (dicas e listas, ex.: "5 motivos que seu perfume não fixa")
+- [x] Misto
+
+## Estilos escolhidos
+1. Vitrine escura: frasco com luz dourada no 1º segundo, legenda já na tela. Usar no gancho.
+2. Cartões de notas em vidro fosco com borda dourada, um por vez, na palavra dita.
+3. Lista numerada ("MOTIVO 01"), alternando fundo marfim e preto, com "FAÇA ASSIM" em pílula dourada.
+
+## Identidade visual
+- Fundo: marfim #FAF7F2 ou preto quente #0E0C0A (com halo #3a2a12)
+- Destaque: ouro #B98D4B · ouro escuro #8B6325 (texto no claro) · ouro claro #E2C27F (brilho)
+- Fontes: Geist (títulos leves em caixa alta espaçada; legenda em Geist forte) + Fraunces itálica dourada na ênfase
+- Selo OC (mark.webp) no canto superior esquerdo; separador = linha fina + estrela do logo
+- Proibido: azul, neon, cores fortes, emoji na tela, logo de outras marcas, "réplica/cópia"
+
+## Ritmo e som
+- Duração alvo: 20–40 s produto; até 60 s explicação
+- Movimento mais lento que o padrão: zoom suave, corte a cada 2–4 s
+- Efeitos sonoros bem baixos: brilho no dourado, whoosh leve, toque nas etiquetas. Sem música no arquivo.
+- Encerramento: logo OC com brilho + "Curte · Comenta e Compartilha" em dourado (+ @oudclubperfumes)
