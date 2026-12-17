@@ -11,7 +11,7 @@
 
 ## Estilos escolhidos (máx. 3, para criar identidade)
 1. **Pessoa falando (versão dourada)** — usar quando alguém apresenta um perfume, responde dúvida ou conta
-   novidade. Legenda marfim com a palavra de ênfase em serifada itálica dourada.
+   novidade. Legenda branca com a palavra de ênfase em serifada itálica dourada.
 2. **Vitrine escura com brilho** (família "Escuro com brilho") — usar no gancho e quando o frasco aparece:
    fundo preto quente, uma luz dourada só no frasco, partículas finas de brilho, zoom lento.
 3. **Cartões de notas olfativas** (receita "Cards, chips e listas") — usar para explicar o perfume: 3 cartões
@@ -28,7 +28,8 @@
   - Títulos e marca: Geist em CAIXA ALTA, peso leve, espaçamento largo (`letter-spacing: 0.3em`), como
     "O U D  C L U B" no logo.
   - Ênfase: Fraunces itálica, em dourado (a palavra que importa: o nome do perfume, "marcante", "noite"…).
-  - Legenda: Geist Semibold, marfim com sombra suave (sobre a pessoa) ou grafite (sobre fundo claro).
+  - Legenda (definido em 17/12/2026): **branca**, Geist Semibold 68 px, com sombra escura suave (para ler sobre roupa
+    clara); a palavra de ênfase em Fraunces itálica **dourado claro `#E2C27F`**, com a mesma sombra. Faixa y ≈ 1430–1590.
 - Ornamento: a linha fina com a estrela de 4 pontas no meio (igual ao logo) como separador e na transição.
 - Elementos proibidos: azul do kit (`#0071e3`), cores saturadas, neon, fontes divertidas, logos de outras
   marcas, emojis na tela.
