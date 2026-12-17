@@ -17,6 +17,14 @@
 3. **Cartões de notas olfativas** (receita "Cards, chips e listas") — usar para explicar o perfume: 3 cartões
    de vidro fosco com borda dourada: **Saída · Coração · Fundo**, entrando um por vez na palavra dita.
 
+## Frases de destaque: texto direto sobre o vídeo (pedido em 17/12/2026)
+- Para destacar uma frase ("cheiro de banho tomado", "na brisa do mar"), **não** usar placa creme por cima do vídeo:
+  o texto surge direto sobre a pessoa, na altura do peito (y ≈ 1150–1500), no lugar da legenda (que some nesse trecho).
+- Linha 1 em Geist branca 108 px; palavra-chave em Fraunces itálica dourado claro `#E2C27F` 156 px; sombra escura suave.
+- Animação: cada palavra entra na hora em que é falada (desfoque → nítido, subindo); a palavra dourada entra letra a
+  letra; depois um traço dourado se desenha embaixo (ou ondas, bolhas etc., conforme o assunto). Sai com desfoque
+  subindo, e a legenda volta.
+
 ## Identidade visual
 - Fundo claro: marfim `#FAF7F2` · Fundo escuro: preto quente `#0E0C0A`
 - Cor de destaque (uma só): **ouro `#B98D4B`**
