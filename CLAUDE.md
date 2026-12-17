@@ -86,7 +86,10 @@ vê arquivos, terminal nem o estúdio. Ela só lê as suas mensagens e abre link
   mande os links que o script imprime.
 - **Recorte da pessoa** (`remove-background`): sem placa de vídeo pode passar de 30 minutos. Só use se a pessoa
   pedir ou aceitar depois de saber o tempo.
-- **Efeitos sonoros:** só com `ELEVENLABS_API_KEY` definida no ambiente. Sem ela, avise e entregue sem efeitos ou com
+- **Narração / dublagem:** sempre ElevenLabs (padrão do kit), com `kit/narracao_elevenlabs.py`: o roteiro inteiro numa
+  chamada só, tempos por caractere para sincronizar cenas e palavras-gatilho. Voz padrão Sarah, salvo outra no
+  `estilo.md` do produto. Na nuvem a chave já está no segredo de rede de `api.elevenlabs.io` (o proxy injeta).
+- **Efeitos sonoros:** só com `ELEVENLABS_API_KEY` definida no ambiente (ou o segredo de rede acima). Sem ela, avise e entregue sem efeitos ou com
   sons simples gerados pelo ffmpeg.
 - **Entrega:** `bash nuvem/entregar.sh <AAAA-MM-DD-tema> final.mp4`. Mande o link do vídeo e diga: "Abra o link com
   o GitHub logado, baixe o vídeo e salve na galeria." Lembre de tirar o compartilhamento do Drive depois de postar.

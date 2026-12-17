@@ -24,3 +24,12 @@
 - Movimento mais lento que o padrão: zoom suave, corte a cada 2–4 s
 - Efeitos sonoros bem baixos: brilho no dourado, whoosh leve, toque nas etiquetas. Sem música no arquivo.
 - Encerramento: logo OC com brilho + "Curte · Comenta e Compartilha" em dourado — usar o vídeo padrão da marca (6 s, enviado em 17/12/2026; cortar os 0,33 s iniciais vazios) + pílula @oudclub.perfumes embaixo
+
+## Narração (padrão de todas as dublagens)
+- ElevenLabs, voz **Sarah** (`EXAVITQu4vr4xnSDxMaL`), modelo `eleven_multilingual_v2`, idioma pt,
+  stability 0.45 · similarity 0.8 · style 0.25 · velocidade 1.05; no mix, +6 % (atempo 1.06).
+- Gerar o texto inteiro numa chamada só (`kit/narracao_elevenlabs.py`) para a fala sair fluida; os tempos de cada
+  cena e das palavras-gatilho saem do alinhamento por caractere.
+- Escrever siglas normais (EDT, EDP, parfum): a ElevenLabs pronuncia bem.
+- Voz ~9 dB acima dos efeitos; final −14 LUFS, pico −2 dBTP.
+- Logo no frasco: rótulo marfim com o selo OC (mark.webp) em todo frasco desenhado.
