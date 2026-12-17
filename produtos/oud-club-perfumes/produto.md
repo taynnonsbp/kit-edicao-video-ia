@@ -27,7 +27,7 @@ O pedido é fechado pelo WhatsApp.
 - Preço / condição: (a confirmar; os preços do site são de exemplo)
 - Chamada para ação (CTA): encerramento padrão "Curte · Comenta e Compartilha"; pedido pelo WhatsApp.
 - Link (ou "link na descrição"): link na descrição
-- @ do perfil: @oudclubperfumes (aparece no site; confirmar)
+- @ do perfil: @oudclub.perfumes (confirmado em 17/12/2026)
 
 ## Grafia e termos
 - Nome escrito exatamente assim: Oud Club Perfumes (curto: Oud Club)

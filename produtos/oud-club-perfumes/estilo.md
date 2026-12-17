@@ -23,4 +23,4 @@
 - Duração alvo: 20–40 s produto; até 60 s explicação
 - Movimento mais lento que o padrão: zoom suave, corte a cada 2–4 s
 - Efeitos sonoros bem baixos: brilho no dourado, whoosh leve, toque nas etiquetas. Sem música no arquivo.
-- Encerramento: logo OC com brilho + "Curte · Comenta e Compartilha" em dourado (+ @oudclubperfumes)
+- Encerramento: logo OC com brilho + "Curte · Comenta e Compartilha" em dourado — usar o vídeo padrão da marca (6 s, enviado em 17/12/2026; cortar os 0,33 s iniciais vazios) + pílula @oudclub.perfumes embaixo

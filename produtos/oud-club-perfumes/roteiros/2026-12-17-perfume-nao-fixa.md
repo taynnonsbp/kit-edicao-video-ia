@@ -10,4 +10,4 @@
 | 23,8–30,0 | 04 · barras de fixação | Concentração *fraca* — Colônia e EDT duram menos que EDP e parfum. — Para durar mais: EDP ou parfum |
 | 30,0–36,2 | 05 · silhueta com pontos | Passa no *lugar errado* — Os pontos quentes do corpo espalham o cheiro. — Pescoço, orelha, pulso e braço |
 | 36,2–40,6 | Resumo em chips | Salva pra não *esquecer* + 5 itens |
-| 40,6–45,6 | Encerramento padrão | Logo OC + Curte · Comenta e Compartilha + @oudclubperfumes |
+| 40,6–46,3 | Encerramento padrão | Vídeo padrão de encerramento da marca + @oudclub.perfumes |
