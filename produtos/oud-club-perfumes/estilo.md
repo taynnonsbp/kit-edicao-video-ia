@@ -32,4 +32,4 @@
   cena e das palavras-gatilho saem do alinhamento por caractere.
 - Escrever siglas normais (EDT, EDP, parfum): a ElevenLabs pronuncia bem.
 - Voz ~9 dB acima dos efeitos; final −14 LUFS, pico −2 dBTP.
-- Logo no frasco: rótulo marfim com o selo OC (mark.webp) em todo frasco desenhado.
+- Logo no frasco: selo OC (mark.webp) com fundo transparente, direto no vidro (sombra leve para destacar), em todo frasco desenhado.
