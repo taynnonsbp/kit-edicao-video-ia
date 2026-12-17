@@ -35,9 +35,10 @@
 
 ## Abertura e encerramento (padrão fixo)
 - **Gancho (0–1 s):** já com legenda e movimento. Em vídeos de produto, abre no frasco na vitrine escura.
-- **Selo da marca:** monograma "OC" pequeno no canto superior esquerdo, 60% de opacidade, durante o vídeo.
-- **Encerramento (≤ 1,2 s após a última palavra):** fundo marfim, logo inteiro entrando com brilho dourado
-  passando da esquerda para a direita, embaixo: `@oudclub.perfumes` · WhatsApp `(27) 99795-0368`.
+- **Encerramento (padrão fixo, definido em 17/12/2026):** o vídeo `encerramento-padrao.mp4` (6 s, 1080×1920,
+  fundo creme, logo OC + "Curte · Comenta e Compartilha" em dourado, com som próprio). Entra com corte seco logo
+  depois da última palavra (≤ 0,3 s). Não criar outro encerramento nem pôr @/WhatsApp por cima. Como pegar e
+  colar: `CLAUDE.md` desta pasta, item 3. Arte parada de referência: `assets/cta-curte-comenta-compartilha-original.jpg`.
 
 ## Séries sugeridas (formatos que se repetem)
 | Série | Estrutura | Estilos |
@@ -51,6 +52,9 @@
 - Duração alvo: 20–40 s (produto); até 60 s (explicação)
 - Movimento mais lento que o padrão do kit: zooms suaves (1,00 → 1,06), cortes a cada 2–4 s.
 - Efeitos sonoros: suaves e "caros": brilho/cintilar na entrada do dourado, "whoosh" leve nos cartões,
-  vidro tocando no frasco. Nada de estouro ou buzina.
-- Encerramento: frase-tese + `@oudclub.perfumes` (ex.: "Oud Club. Perfume que fica.").
-  Frase-tese padrão a confirmar com o dono.
+  "tick" nas etiquetas. Nada de estouro ou buzina.
+  - **Volume baixo (pedido em 17/12/2026):** mix com `K = 1.4` no `finish.sh` (metade do padrão 2,8), ganho base
+    0,16–0,22 por efeito. Os efeitos ficam por baixo da voz, quase só sentidos.
+  - Nenhum efeito por cima do encerramento (ele já tem som).
+- Som do encerramento: −8 dB em relação ao arquivo original (fica um pouco abaixo da voz).
+- Sem música no arquivo: a música entra pelo app na hora de postar.
