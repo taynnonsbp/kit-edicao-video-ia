@@ -15,7 +15,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .layer { position: absolute; inset: 0; }
 
 .cam { position: absolute; inset: 0; transform-origin: 540px 960px; clip-path: inset(0px round 0px); }
-.zoom { position: absolute; inset: 0; transform-origin: 510px 600px; }
+.zoom { position: absolute; inset: 0; transform-origin: 0 0; }
+.shake { position: absolute; inset: 0; }
 .zoom video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
 #camShadow { position: absolute; left: 270px; top: 900px; width: 540px; height: 960px; border-radius: 36px;
   box-shadow: 0 40px 90px rgba(80,60,20,.22), 0 8px 24px rgba(0,0,0,.08); opacity: 0; }
@@ -94,7 +95,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
   <div id="splitBg"></div>
   <div id="camShadow"></div>
-  <div class="cam"><div class="zoom"><video id="vid" class="clip" src="tight.mp4" muted playsinline data-start="0" data-duration="{{VDUR}}" data-track-index="1"></video></div></div>
+  <div class="cam"><div class="shake"><div class="zoom"><video id="vid" class="clip" src="tight.mp4" muted playsinline data-start="0" data-duration="{{VDUR}}" data-track-index="1"></video></div></div></div>
 
   <div id="plate"></div>
 
@@ -122,10 +123,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
     </div><div class="tx"><small>opção 02</small><b>perfumes da <span class="gold" style="font-size:62px">loja</span></b></div></div>
 
     <!-- S5: vale-presente + prática -->
-    <div class="gc" id="gc5" style="left:520px;top:150px;width:500px;height:290px;transform-origin:50% 50%">
-      <div class="rib" style="left:130px"></div><div class="ribh" style="top:128px;width:164px"></div>
-      <div class="lbl" style="left:200px;top:80px"><small>VALE</small><b style="font-size:58px">presente</b></div><div class="shine"></div>
-    </div>
     <div class="chip glass" id="c5" style="left:50px;top:470px"><div class="ic">{{i:check}}</div><b><span class="gold">prática</span></b></div>
 
     <!-- S6: como funciona -->
@@ -216,6 +213,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
     }
   }
   const capsEl = P("#caps");
+  let prevOutEnd = 0;
   chunks.forEach((c, ci) => {
     const el = document.createElement("div"); el.className = "chunk";
     const bg = document.createElement("div"); bg.className = "bg"; el.appendChild(bg);
@@ -228,28 +226,68 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
     let end = c.words[c.words.length - 1].e + 0.5;
     if (nxt && nxt.words[0].s < end + 0.6) end = nxt.words[0].s;
     const hz = HIDE.find(([a]) => a > start); if (hz && end > hz[0]) end = hz[0];
-    const tIn = Math.max(0, start - 0.04);
+    const tIn = Math.max(0, start - 0.04, prevOutEnd);
     const dIn = Math.max(0.06, Math.min(0.2, (end - tIn) * 0.4));
     const tOut = Math.max(tIn + dIn, end - 0.12);
     const dOut = Math.max(0.04, Math.min(0.1, end - tOut));
+    prevOutEnd = tOut + dOut;
     if (ci > 0) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dIn, ease: "power2.out", immediateRender: false }, tIn);
     tl.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dOut, ease: "power1.in", immediateRender: false }, tOut);
   });
   if (capsEl.firstElementChild) capsEl.firstElementChild.style.opacity = 1;
 
-  // ---------- CÂMERA ----------
-  // origem do zoom no rosto de cada vídeo
-  tl.set(".zoom", { transformOrigin: "510px 600px" }, 0);
-  tl.set(".zoom", { transformOrigin: "540px 580px" }, 17.6);
-  tl.set(".zoom", { transformOrigin: "450px 690px" }, 38.65);
-  const punch = (t, S) => tl.fromTo(".zoom", { scale: S * 1.07 }, { scale: S, duration: 0.32, ease: "power2.out", immediateRender: false }, t);
-  const drift = (t, S, d) => tl.fromTo(".zoom", { scale: S }, { scale: S * 1.04, duration: d, ease: "none", immediateRender: false }, t + 0.32);
-  [[0, 1.0, 2.5], [2.56, 1.12, 2.4], [5.3, 1.22, 2.0], [17.62, 1.0, 1.8], [19.84, 1.14, 1.1], [31.22, 1.12, 2.0],
-   [33.48, 1.0, 2.0], [35.88, 1.22, 0.8], [38.72, 1.0, 1.0], [39.92, 1.16, 0.4], [47.0, 1.14, 0.9], [48.46, 1.0, 0.5]]
-    .forEach(([t, s, d]) => { punch(t, s); drift(t, s, d); });
+  // ---------- CÂMERA (jogo de câmera) ----------
+  // F(px,py,s): enquadra o ponto (px,py) do vídeo em (tx,ty) da tela com escala s, sem mostrar borda.
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const F = (px, py, s, ty = 760, tx = 540) => ({ scale: s, x: cl(tx - s * px, 1080 - 1080 * s, 0), y: cl(ty - s * py, 1920 - 1920 * s, 0) });
+  let C = F(540, 600, 1.38);
+  tl.set(".zoom", C, 0);
+  // mover suave a partir do estado atual (chamar SEMPRE em ordem de tempo)
+  const mv = (t, st, d = 0.4, ease = "power2.inOut") => { tl.fromTo(".zoom", { ...C }, { ...st, duration: d, ease, immediateRender: false }, t); C = st; };
+  // corte com punch-in (entra 8% mais perto e assenta)
+  const snap = (t, px, py, s, ty) => { const a = F(px, py, s * 1.08, ty), b = F(px, py, s, ty); tl.fromTo(".zoom", a, { ...b, duration: 0.3, ease: "power2.out", immediateRender: false }, t); C = b; };
+  // corte seco
+  const cut = (t, st) => { tl.fromTo(".zoom", st, { ...st, duration: 0.01, immediateRender: false }, t); C = st; };
+  // troca de take: zoom com desfoque
+  const blurIn = (t, px, py, s) => { cut(t, F(px, py, s * 1.4)); mv(t + 0.01, F(px, py, s), 0.42, "power3.out");
+    tl.fromTo("#vid", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.32, ease: "power2.out", immediateRender: false }, t); };
+  // tremida rápida (urgência)
+  const shake = (t) => { const k = [[14, -8], [-12, 10], [10, 6], [-6, -6], [0, 0]];
+    let p = { x: 0, y: 0 }; k.forEach(([x, y], i) => { tl.fromTo(".shake", { ...p }, { x, y, duration: 0.06, ease: "sine.inOut", immediateRender: false }, t + i * 0.06); p = { x, y }; }); };
+  const I = { scale: 1, x: 0, y: 0 };
+
+  // vídeo 1 (0–17.6)
+  mv(0, F(540, 600, 1.12), 0.7, "power3.out");          // gancho: começa no rosto e abre
+  mv(0.72, F(540, 600, 1.18), 1.05, "none");
+  snap(1.82, 540, 900, 1.0);                             // "presente": abre e mostra o perfume e o vale
+  mv(2.56, F(170, 950, 1.5, 900), 0.36, "power3.inOut"); // "perfume": zoom no frasco
+  mv(3.2, F(540, 640, 1.12), 0.42);                      // volta ao rosto
+  mv(3.96, F(520, 480, 1.32), 1.25, "sine.inOut");       // "aquela pessoa especial": aproxima devagar
+  snap(5.30, 540, 960, 1.0);                             // "fica comigo"
+  mv(5.62, F(320, 500, 1.1), 1.3, "none");
+  snap(7.00, 300, 560, 1.32);                            // "dica": close
+  cut(10.12, I); mv(10.62, F(540, 600, 1.1), 6.9, "none");          // tela dividida: aproxima devagar dentro do card
+  // vídeo 2 (17.6–38.65)
+  blurIn(17.60, 540, 600, 1.06);
+  mv(18.44, F(520, 1150, 1.5, 1120), 0.4, "power3.inOut");          // "vale-presente": zoom no vale na mão
+  mv(18.86, F(560, 1240, 1.5, 1120), 0.45, "sine.inOut");           // acompanha o vale
+  mv(19.84, F(520, 560, 1.15), 0.4);                                // volta ao rosto
+  snap(20.22, 520, 540, 1.28);                                      // "prática"
+  cut(21.22, I); mv(21.72, F(540, 600, 1.1), 5.1, "none");
+  cut(31.22, F(520, 520, 1.0)); mv(31.25, F(520, 520, 1.3), 2.15, "sine.inOut"); // "agradar aquela pessoa": aproxima
+  snap(33.48, 560, 900, 1.0);                                       // "mas não sabe": abre
+  mv(34.40, F(600, 480, 1.4), 0.36, "power3.out");                  // "qual perfume ela gosta": close
+  snap(35.88, 600, 520, 1.12); mv(36.2, F(600, 520, 1.3), 0.75, "sine.inOut"); // "a dica"
+  // vídeo 3 (38.65–49.3)
+  blurIn(38.72, 440, 640, 1.06);
+  snap(39.88, 480, 640, 1.42); shake(39.92);                        // "última hora": close + tremida
+  cut(40.62, I); mv(41.12, F(540, 600, 1.1), 5.8, "none");
+  snap(47.00, 540, 960, 1.0);                                       // "para fazer"
+  mv(47.44, F(500, 620, 1.22), 0.5, "sine.inOut");                  // "uma pessoa"
+  snap(48.00, 480, 600, 1.4);                                       // "feliz": close no sorriso
+  mv(48.46, F(600, 1000, 1.0), 0.6, "power2.inOut");                // "neste Natal": abre mostrando perfume e vale
 
   function split(t0, t1) {
-    tl.set(".zoom", { scale: 1 }, t0);
     tl.set("#splitBg", { opacity: 1 }, t0);
     tl.fromTo(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" },
       { scale: 0.5, y: 420, clipPath: "inset(0px round 72px)", duration: 0.5, ease: "power3.inOut", immediateRender: false }, t0);
@@ -280,8 +318,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   rise("#h4", 10.14, 0.3); tl.set("#h4", { opacity: 0 }, 17.6);
   slide("#r4a", 11.3, 17.6); slide("#r4b", 15.94, 17.6);
   // S5: vale-presente + prática
-  tl.fromTo("#gc5", { opacity: 0, y: -60, rotation: 8, scale: 0.8 }, { opacity: 1, y: 0, rotation: -4, scale: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 18.44);
-  shine("#gc5 .shine", 18.9); tl.to("#gc5", { opacity: 0, y: -20, duration: 0.16 }, 21.06);
   pop("#c5", 20.22, 21.22);
   // S6: split — como funciona
   split(21.22, 26.92);

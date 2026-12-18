@@ -13,6 +13,13 @@
 3. Tela dividida: vídeo vira card embaixo; em cima, cards numerados ("opção 01", "passo 1-2-3").
 4. Ilustração do vale-presente (cartão branco com fita e borda dourada, brilho passando).
 
+## Jogo de câmera (padrão da loja)
+- Começa perto do rosto e abre (gancho); punch-in de 8% nos cortes; aproximação lenta nas frases emotivas.
+- Zoom no **produto na palavra**: "perfume" → frasco na mão; "vale-presente" → o vale na mão (rosto + vale no quadro).
+- Close no rosto nas palavras fortes ("dica", "feliz", "qual perfume"); tremida curta em urgência ("última hora").
+- Troca de take com zoom + desfoque; final abre mostrando perfume e vale. Na tela dividida, aproximação lenta no card.
+- Código: função `F(px,py,s)` em `modelo/index.html` (enquadra um ponto do vídeo sem mostrar borda).
+
 ## Identidade visual
 - Fundo: `#faf8f4` (branco quente da loja).
 - Destaque: **dourado** (degradê `#f1d690 → #c89b45 → #9a7124`). Substitui o azul do kit nesta loja.
