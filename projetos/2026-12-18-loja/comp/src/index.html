@@ -10,78 +10,71 @@
 
 :root { --bg: #faf8f4; --ink: #1d1d1f; --ink2: #6e6e73; --g1: #f1d690; --g2: #c89b45; --g3: #9a7124; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: "Geist", sans-serif; color: var(--ink); }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Geist", sans-serif; color: var(--ink); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
 .layer { position: absolute; inset: 0; }
 
-.cam { position: absolute; inset: 0; transform-origin: 540px 960px; clip-path: inset(0px round 0px); }
+/* vídeo sempre em tela cheia; .zoom = jogo de câmera (origem 0 0), .shake = tremida */
+.cam, .shake { position: absolute; inset: 0; }
 .zoom { position: absolute; inset: 0; transform-origin: 0 0; }
-.shake { position: absolute; inset: 0; }
 .zoom video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-#camShadow { position: absolute; left: 270px; top: 900px; width: 540px; height: 960px; border-radius: 36px;
-  box-shadow: 0 40px 90px rgba(80,60,20,.22), 0 8px 24px rgba(0,0,0,.08); opacity: 0; }
 
-#plate { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
-#plate::after { content: ""; position: absolute; left: 50%; top: 42%; width: 1500px; height: 1500px; transform: translate(-50%,-50%);
-  background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,0)); }
-#splitBg { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
-#splitBg::after { content: ""; position: absolute; left: 50%; top: 28%; width: 1300px; height: 1100px; transform: translate(-50%,-50%);
-  background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,0)); }
-
-.scene { position: absolute; inset: 0; opacity: 0; }
 .gold { font-family: "Fraunces", serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em; padding: 0 .08em;
   background: linear-gradient(180deg, #d9b45f 0%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.glass { background: rgba(255,255,255,.9); border: 1px solid rgba(160,120,40,.14); border-radius: 44px;
-  box-shadow: 0 30px 80px rgba(60,40,10,.18), 0 4px 14px rgba(0,0,0,.06); backdrop-filter: blur(30px); }
-.block { position: absolute; left: 0; right: 0; text-align: center; transform-origin: 540px 200px; }
-.s { font-weight: 500; font-size: 60px; color: var(--ink2); }
-.big { font-weight: 600; font-size: 170px; letter-spacing: -0.045em; line-height: 1.04; }
+/* vidro fosco com contorno dourado leve — destaca sobre a camiseta branca */
+.glass { background: rgba(255,255,255,.9); border: 2px solid rgba(200,155,69,.35); border-radius: 40px;
+  box-shadow: 0 30px 80px rgba(40,25,5,.32), 0 6px 18px rgba(0,0,0,.12); }
 
 /* ícone dourado */
-.ic { width: 96px; height: 96px; border-radius: 30px; flex: none; display: grid; place-items: center;
+.ic { width: 92px; height: 92px; border-radius: 28px; flex: none; display: grid; place-items: center;
   background: linear-gradient(160deg, var(--g1), var(--g2) 60%, var(--g3)); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 20px rgba(154,113,36,.35); }
-.ic svg { width: 54px; height: 54px; stroke: #fff; stroke-width: 2.1; }
-.ic.lg { width: 220px; height: 220px; border-radius: 64px; }
-.ic.lg svg { width: 124px; height: 124px; stroke-width: 1.8; }
+.ic svg { width: 52px; height: 52px; stroke: #fff; stroke-width: 2.1; }
 
 /* chips no topo */
 .chip { position: absolute; top: 170px; display: flex; align-items: center; gap: 22px; padding: 18px 34px 18px 18px; opacity: 0; white-space: nowrap; }
 .chip b { font-size: 50px; font-weight: 600; letter-spacing: -0.02em; }
 .chip .gold { font-size: 56px; }
 
-/* linhas / passos (tela dividida) */
-.row { position: absolute; left: 90px; right: 90px; display: flex; align-items: center; gap: 28px; padding: 22px 34px 22px 22px; opacity: 0; }
-.row .tx small { display: block; font-size: 28px; font-weight: 600; color: var(--g3); letter-spacing: .1em; text-transform: uppercase; }
-.row .tx b { display: block; font-size: 54px; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap; }
-.head { position: absolute; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 600; color: var(--ink2); letter-spacing: .14em; text-transform: uppercase; opacity: 0; }
-.conn { position: absolute; left: 137px; width: 4px; border-radius: 2px; background: linear-gradient(var(--g1), var(--g2)); transform-origin: 50% 0; opacity: 0; }
+/* ilustrações na altura do peito (rosto livre em cima, legenda livre embaixo) */
+.center { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+.panel { padding: 30px 70px 40px; text-align: center; opacity: 0; }
+.panel .s { font-weight: 500; font-size: 50px; color: var(--ink2); }
+.panel .big { font-weight: 600; font-size: 140px; letter-spacing: -0.045em; line-height: 1.02; }
+.tag { padding: 12px 34px; font-size: 38px; font-weight: 700; color: var(--g3); letter-spacing: .14em; text-transform: uppercase; opacity: 0; border-radius: 999px; }
+.row { position: absolute; left: 100px; right: 100px; display: flex; align-items: center; gap: 26px; padding: 20px 32px 20px 20px; opacity: 0; }
+.row .tx small { display: block; font-size: 26px; font-weight: 700; color: var(--g3); letter-spacing: .1em; text-transform: uppercase; }
+.row .tx b { display: block; font-size: 52px; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap; }
+.row .gold { font-size: 60px; }
 
 /* vale-presente (ilustração) */
-.gc { position: absolute; width: 560px; height: 330px; border-radius: 34px; background: linear-gradient(150deg, #ffffff, #f6f0e4);
-  box-shadow: 0 34px 80px rgba(60,40,10,.25), 0 4px 12px rgba(0,0,0,.08); overflow: hidden; opacity: 0; }
+.gc { width: 600px; height: 352px; border-radius: 34px; background: linear-gradient(150deg, #ffffff, #f6f0e4); position: relative;
+  box-shadow: 0 34px 80px rgba(40,25,5,.38), 0 4px 12px rgba(0,0,0,.1); overflow: hidden; opacity: 0; }
 .gc::before { content: ""; position: absolute; inset: 16px; border: 3px solid var(--g2); border-radius: 22px; opacity: .8; }
-.gc .rib { position: absolute; top: 0; bottom: 0; left: 150px; width: 34px; background: linear-gradient(90deg, var(--g2), var(--g1), var(--g2)); }
-.gc .ribh { position: absolute; left: 0; right: 0; top: 148px; height: 34px; background: linear-gradient(180deg, var(--g2), var(--g1), var(--g2)); width: 184px; }
-.gc .lbl { position: absolute; left: 225px; top: 92px; right: 30px; }
-.gc .lbl small { display: block; font-size: 26px; font-weight: 700; letter-spacing: .2em; color: var(--g3); }
-.gc .lbl b { display: block; font-family: "Fraunces", serif; font-style: italic; font-weight: 600; font-size: 66px; line-height: 1.05; color: var(--ink); }
+.gc .rib { position: absolute; top: 0; bottom: 0; left: 156px; width: 38px; background: linear-gradient(90deg, var(--g2), var(--g1), var(--g2)); }
+.gc .ribh { position: absolute; left: 0; top: 157px; height: 38px; width: 194px; background: linear-gradient(180deg, var(--g2), var(--g1), var(--g2)); }
+.gc .lbl { position: absolute; left: 236px; top: 100px; right: 30px; text-align: left; }
+.gc .lbl small { display: block; font-size: 28px; font-weight: 700; letter-spacing: .2em; color: var(--g3); }
+.gc .lbl b { display: block; font-family: "Fraunces", serif; font-style: italic; font-weight: 600; font-size: 74px; line-height: 1.05; color: var(--ink); }
 .gc .shine { position: absolute; top: -40%; left: -60%; width: 40%; height: 180%; transform: rotate(20deg);
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)); }
 
 /* meses */
-.months { position: absolute; left: 0; right: 0; top: 1270px; display: flex; justify-content: center; gap: 14px; }
-.months span { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; font-weight: 600; font-size: 28px; color: #fff;
+.months { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.months span { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; font-weight: 600; font-size: 24px; color: #fff;
   background: linear-gradient(160deg, var(--g1), var(--g2)); opacity: 0; }
 
-#hEnd { position: absolute; left: 0; right: 0; top: 720px; text-align: center; }
-#hEnd .a { font-weight: 600; font-size: 108px; letter-spacing: -0.035em; }
-#hEnd .gold { font-size: 156px; line-height: 1.08; }
-#pill { position: absolute; left: 240px; top: 1150px; width: 600px; height: 140px; opacity: 0; }
+/* encerramento: último quadro desfocado + cartão */
+#endBg { position: absolute; inset: -40px; background: url("last.jpg") center / cover; filter: blur(22px) brightness(1.06); opacity: 0; }
+#endTint { position: absolute; inset: 0; background: rgba(250,248,244,.35); opacity: 0; }
+#endCard { padding: 60px 70px 70px; text-align: center; }
+#endCard .a { font-weight: 600; font-size: 92px; letter-spacing: -0.035em; }
+#endCard .gold { font-size: 140px; line-height: 1.08; }
+#pill { position: relative; margin: 40px auto 0; width: 560px; height: 130px; opacity: 0; }
 #pill svg { position: absolute; inset: 0; overflow: visible; }
-#pill .in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 58px; font-weight: 600; letter-spacing: .12em; color: var(--g3); }
+#pill .in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 54px; font-weight: 600; letter-spacing: .12em; color: var(--g3); }
 
 /* legendas: branca, palavra importante em dourado; bloco inteiro com fade */
-#caps { position: absolute; left: 40px; right: 40px; top: 1450px; height: 160px; }
+#caps { position: absolute; left: 40px; right: 40px; top: 1460px; height: 160px; }
 .chunk { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; }
 .chunk .bg { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 0 18px; padding: 14px 34px 20px;
   border-radius: 30px; background: rgba(22,18,12,.46); backdrop-filter: blur(14px); }
@@ -93,11 +86,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR}}" data-fps="30">
 
-  <div id="splitBg"></div>
-  <div id="camShadow"></div>
   <div class="cam"><div class="shake"><div class="zoom"><video id="vid" class="clip" src="tight.mp4" muted playsinline data-start="0" data-duration="{{VDUR}}" data-track-index="1"></video></div></div></div>
-
-  <div id="plate"></div>
 
   <div class="layer" id="ui">
     <!-- S1: presente? perfume? -->
@@ -109,77 +98,71 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
     <div class="chip glass" id="c3" style="left:300px"><div class="ic">{{i:lightbulb}}</div><b>uma <span class="gold">dica</span></b></div>
 
     <!-- S3: duas opções -->
-    <div class="scene" id="sc3"><div class="block" style="top:640px">
+    <div class="center" style="top:900px"><div class="panel glass" id="p3">
       <div class="s" id="s3a">aqui na loja temos</div>
       <div class="big" id="s3b">duas</div>
-      <div id="s3c"><span class="gold" style="font-size:170px">opções</span></div>
+      <div id="s3c"><span class="gold" style="font-size:140px">opções</span></div>
     </div></div>
 
-    <!-- S4: split com as 2 opções -->
-    <div class="head" id="h4" style="top:180px">2 opções</div>
-    <div class="row glass" id="r4a" style="top:270px"><div class="ic">{{i:gift}}</div><div class="tx"><small>opção 01</small><b><span class="gold" style="font-size:62px">vale</span>-presente</b></div></div>
-    <div class="row glass" id="r4b" style="top:500px"><div class="ic">
+    <!-- S4: as 2 opções -->
+    <div class="center" style="top:880px"><div class="tag glass" id="h4">2 opções</div></div>
+    <div class="row glass" id="r4a" style="top:980px"><div class="ic">{{i:gift}}</div><div class="tx"><small>opção 01</small><b><span class="gold">vale</span>-presente</b></div></div>
+    <div class="row glass" id="r4b" style="top:1150px"><div class="ic">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M10 6.5v2h4v-2"/><rect x="5" y="8.5" width="14" height="13" rx="3.5"/><path d="M9 14h6"/></svg>
-    </div><div class="tx"><small>opção 02</small><b>perfumes da <span class="gold" style="font-size:62px">loja</span></b></div></div>
+    </div><div class="tx"><small>opção 02</small><b>perfumes da <span class="gold">loja</span></b></div></div>
 
-    <!-- S5: vale-presente + prática -->
-    <div class="chip glass" id="c5" style="left:50px;top:470px"><div class="ic">{{i:check}}</div><b><span class="gold">prática</span></b></div>
+    <!-- S5: prática -->
+    <div class="chip glass" id="c5" style="left:50px"><div class="ic">{{i:check}}</div><b><span class="gold">prática</span></b></div>
 
     <!-- S6: como funciona -->
-    <div class="head" id="h6" style="top:150px">como funciona</div>
-    <div class="conn" id="cn6a" style="top:345px;height:110px"></div>
-    <div class="conn" id="cn6b" style="top:545px;height:110px"></div>
-    <div class="row glass" id="r6a" style="top:230px"><div class="ic">{{i:gift}}</div><div class="tx"><small>passo 1</small><b>você <span class="gold" style="font-size:62px">entrega</span></b></div></div>
-    <div class="row glass" id="r6b" style="top:430px"><div class="ic">{{i:store}}</div><div class="tx"><small>passo 2</small><b>ela vem à loja</b></div></div>
-    <div class="row glass" id="r6c" style="top:630px"><div class="ic">{{i:sparkles}}</div><div class="tx"><small>passo 3</small><b>escolhe o <span class="gold" style="font-size:62px">perfume</span></b></div></div>
+    <div class="center" style="top:840px"><div class="tag glass" id="h6">como funciona</div></div>
+    <div class="row glass" id="r6a" style="top:935px"><div class="ic">{{i:gift}}</div><div class="tx"><small>passo 1</small><b>você <span class="gold">entrega</span></b></div></div>
+    <div class="row glass" id="r6b" style="top:1090px"><div class="ic">{{i:store}}</div><div class="tx"><small>passo 2</small><b>ela vem à loja</b></div></div>
+    <div class="row glass" id="r6c" style="top:1245px"><div class="ic">{{i:sparkles}}</div><div class="tx"><small>passo 3</small><b>escolhe o <span class="gold">perfume</span></b></div></div>
 
     <!-- S7: ano inteiro -->
-    <div class="scene" id="sc7">
-      <div style="position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center"><div class="ic lg" id="i7">{{i:calendar-heart}}</div></div>
-      <div class="block" style="top:640px">
-        <div class="s" id="s7a">válido não só no</div>
-        <div class="big" id="s7b">Natal</div>
-        <div id="s7c"><span class="gold" style="font-size:130px">o ano inteiro</span></div>
-      </div>
+    <div class="center" style="top:880px"><div class="panel glass" id="p7">
+      <div class="s" id="s7a" style="display:flex;align-items:center;justify-content:center;gap:20px"><span class="ic" style="width:72px;height:72px;border-radius:22px">{{i:calendar-heart}}</span>válido não só no</div>
+      <div class="big" id="s7b" style="font-size:130px">Natal</div>
+      <div id="s7c"><span class="gold" style="font-size:104px">o ano inteiro</span></div>
       <div class="months" id="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
-    </div>
+    </div></div>
 
     <!-- S8: agradar / qual perfume -->
     <div class="chip glass" id="c8a" style="left:50px"><div class="ic">{{i:heart}}</div><b><span class="gold">agradar</span></b></div>
     <div class="chip glass" id="c8b" style="left:470px;top:320px"><div class="ic">{{i:circle-help}}</div><b>qual perfume?</b></div>
 
     <!-- S9: a dica = vale-presente -->
-    <div class="scene" id="sc9">
-      <div class="block" style="top:430px"><div class="s" id="s9a">a dica é</div></div>
-      <div class="gc" id="gc9" style="left:190px;top:620px;width:700px;height:410px;transform-origin:50% 50%">
-        <div class="rib" style="left:180px;width:42px"></div><div class="ribh" style="top:184px;height:42px;width:222px"></div>
-        <div class="lbl" style="left:270px;top:120px"><small style="font-size:30px">VALE</small><b style="font-size:84px">presente</b></div><div class="shine"></div>
-      </div>
-      <div class="block" style="top:1120px"><div id="s9b"><span class="gold" style="font-size:120px">invista nele</span></div></div>
-    </div>
+    <div class="center" style="top:930px"><div class="tag glass" id="s9a">a dica é</div></div>
+    <div class="center" style="top:1025px"><div class="gc" id="gc9" style="transform-origin:50% 50%">
+      <div class="rib"></div><div class="ribh"></div>
+      <div class="lbl"><small>VALE</small><b>presente</b></div><div class="shine"></div>
+    </div></div>
+    <div class="center" style="top:1400px"><div class="tag glass" id="s9b" style="text-transform:none;letter-spacing:0;padding:6px 40px 14px"><span class="gold" style="font-size:76px">invista nele</span></div></div>
 
     <!-- S10: última hora -->
     <div class="chip glass" id="c10" style="left:250px"><div class="ic">{{i:alarm-clock}}</div><b>última <span class="gold">hora</span></b></div>
 
-    <!-- S11: contato -->
-    <div class="row glass" id="r11h" style="top:180px"><div class="ic">{{i:message-circle}}</div><div class="tx"><small>entre em contato</small><b>fale com a <span class="gold" style="font-size:62px">gente</span></b></div></div>
-    <div class="row glass" id="r11a" style="top:400px;left:150px;right:150px"><div class="ic">
+    <!-- S11: contato, perfume ou vale -->
+    <div class="row glass" id="r11h" style="top:900px"><div class="ic">{{i:message-circle}}</div><div class="tx"><small>entre em contato</small><b>fale com a <span class="gold">gente</span></b></div></div>
+    <div class="row glass" id="r11a" style="top:1065px;left:170px;right:170px"><div class="ic">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M10 6.5v2h4v-2"/><rect x="5" y="8.5" width="14" height="13" rx="3.5"/><path d="M9 14h6"/></svg>
-    </div><div class="tx"><b>seu <span class="gold" style="font-size:62px">perfume</span></b></div></div>
-    <div class="head" id="ou11" style="top:555px;letter-spacing:.04em;text-transform:none;font-size:52px">ou</div>
-    <div class="row glass" id="r11b" style="top:640px;left:150px;right:150px"><div class="ic">{{i:gift}}</div><div class="tx"><b><span class="gold" style="font-size:62px">vale</span>-presente</b></div></div>
+    </div><div class="tx"><b>seu <span class="gold">perfume</span></b></div></div>
+    <div class="center" style="top:1192px"><div class="tag glass" id="ou11" style="text-transform:none;letter-spacing:0;font-size:40px;padding:6px 30px">ou</div></div>
+    <div class="row glass" id="r11b" style="top:1262px;left:170px;right:170px"><div class="ic">{{i:gift}}</div><div class="tx"><b><span class="gold">vale</span>-presente</b></div></div>
 
     <!-- S12: feliz -->
     <div class="chip glass" id="c12" style="left:230px"><div class="ic">{{i:sparkles}}</div><b>pessoa <span class="gold">feliz</span></b></div>
 
     <!-- encerramento -->
-    <div class="scene" id="scEnd">
-      <div id="hEnd"><span class="a">faça alguém feliz</span><br><span class="gold">neste Natal</span></div>
+    <div id="endBg"></div><div id="endTint"></div>
+    <div class="center" style="top:640px"><div class="glass" id="endCard" style="opacity:0">
+      <div class="a">faça alguém feliz</div><div class="gold">neste Natal</div>
       <div id="pill">
-        <svg viewBox="0 0 600 140"><rect id="hRect" x="3" y="3" width="594" height="134" rx="67" fill="rgba(255,255,255,.85)" stroke="#c89b45" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <svg viewBox="0 0 560 130"><rect id="hRect" x="3" y="3" width="554" height="124" rx="62" fill="rgba(255,255,255,.85)" stroke="#c89b45" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
         <div class="in">OUD CLUB</div>
       </div>
-    </div>
+    </div></div>
   </div>
 
   <div id="caps"></div>
@@ -194,6 +177,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   const P = (s) => document.querySelector(s);
 
   // ---------- LEGENDAS ----------
+  // escondidas só onde o cartão repete a mesma frase
   const HIDE = [[7.62, 10.12], [26.9, 31.22], [36.98, 38.72], [V, 999]];
   const KEY = new Set(["dúvida","presente","perfume","especial","dica","loja","opções","vale-presente","prática","escolhe","natal","inteiro","agradar","gosta","hora","contato","preferido","feliz"]);
   const hidden = (t) => HIDE.some(([a, b]) => t >= a - 0.01 && t < b);
@@ -236,126 +220,103 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   });
   if (capsEl.firstElementChild) capsEl.firstElementChild.style.opacity = 1;
 
-  // ---------- CÂMERA (jogo de câmera) ----------
+  // ---------- CÂMERA (mais suave) ----------
   // F(px,py,s): enquadra o ponto (px,py) do vídeo em (tx,ty) da tela com escala s, sem mostrar borda.
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const F = (px, py, s, ty = 760, tx = 540) => ({ scale: s, x: cl(tx - s * px, 1080 - 1080 * s, 0), y: cl(ty - s * py, 1920 - 1920 * s, 0) });
-  let C = F(540, 600, 1.38);
+  let C = F(540, 600, 1.22);
   tl.set(".zoom", C, 0);
-  // mover suave a partir do estado atual (chamar SEMPRE em ordem de tempo)
-  const mv = (t, st, d = 0.4, ease = "power2.inOut") => { tl.fromTo(".zoom", { ...C }, { ...st, duration: d, ease, immediateRender: false }, t); C = st; };
-  // corte com punch-in (entra 8% mais perto e assenta)
-  const snap = (t, px, py, s, ty) => { const a = F(px, py, s * 1.08, ty), b = F(px, py, s, ty); tl.fromTo(".zoom", a, { ...b, duration: 0.3, ease: "power2.out", immediateRender: false }, t); C = b; };
-  // corte seco
-  const cut = (t, st) => { tl.fromTo(".zoom", st, { ...st, duration: 0.01, immediateRender: false }, t); C = st; };
-  // troca de take: zoom com desfoque
-  const blurIn = (t, px, py, s) => { cut(t, F(px, py, s * 1.4)); mv(t + 0.01, F(px, py, s), 0.42, "power3.out");
-    tl.fromTo("#vid", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.32, ease: "power2.out", immediateRender: false }, t); };
-  // tremida rápida (urgência)
-  const shake = (t) => { const k = [[14, -8], [-12, 10], [10, 6], [-6, -6], [0, 0]];
+  const mv = (t, st, d = 0.45, ease = "power2.inOut") => { tl.fromTo(".zoom", { ...C }, { ...st, duration: d, ease, immediateRender: false }, t); C = st; };
+  const snap = (t, px, py, s, ty) => { const a = F(px, py, s * 1.04, ty), b = F(px, py, s, ty); tl.fromTo(".zoom", a, { ...b, duration: 0.3, ease: "power2.out", immediateRender: false }, t); C = b; };
+  const blurIn = (t, px, py, s) => { const a = F(px, py, s * 1.18); tl.fromTo(".zoom", a, { ...F(px, py, s), duration: 0.4, ease: "power3.out", immediateRender: false }, t); C = F(px, py, s);
+    tl.fromTo("#vid", { filter: "blur(8px)" }, { filter: "blur(0px)", duration: 0.28, ease: "power2.out", immediateRender: false }, t); };
+  const shake = (t) => { const k = [[7, -4], [-6, 5], [4, 3], [0, 0]];
     let p = { x: 0, y: 0 }; k.forEach(([x, y], i) => { tl.fromTo(".shake", { ...p }, { x, y, duration: 0.06, ease: "sine.inOut", immediateRender: false }, t + i * 0.06); p = { x, y }; }); };
-  const I = { scale: 1, x: 0, y: 0 };
+  const I = F(540, 600, 1.0);
 
   // vídeo 1 (0–17.6)
-  mv(0, F(540, 600, 1.12), 0.7, "power3.out");          // gancho: começa no rosto e abre
-  mv(0.72, F(540, 600, 1.18), 1.05, "none");
-  snap(1.82, 540, 900, 1.0);                             // "presente": abre e mostra o perfume e o vale
-  mv(2.56, F(170, 950, 1.5, 900), 0.36, "power3.inOut"); // "perfume": zoom no frasco
-  mv(3.2, F(540, 640, 1.12), 0.42);                      // volta ao rosto
-  mv(3.96, F(520, 480, 1.32), 1.25, "sine.inOut");       // "aquela pessoa especial": aproxima devagar
+  mv(0, F(540, 600, 1.08), 0.7, "power3.out");           // gancho: começa perto e abre
+  mv(2.56, F(170, 950, 1.28, 900), 0.45);                // "perfume": aproxima do frasco
+  mv(3.22, F(540, 640, 1.06), 0.45);                     // volta ao rosto
+  mv(3.96, F(520, 480, 1.16), 1.25, "sine.inOut");       // "aquela pessoa especial"
   snap(5.30, 540, 960, 1.0);                             // "fica comigo"
-  mv(5.62, F(320, 500, 1.1), 1.3, "none");
-  snap(7.00, 300, 560, 1.32);                            // "dica": close
-  cut(10.12, I); mv(10.62, F(540, 600, 1.1), 6.9, "none");          // tela dividida: aproxima devagar dentro do card
+  snap(7.00, 300, 560, 1.14);                            // "dica"
+  mv(7.62, I, 0.4);                                       // abre para os cartões
+  mv(8.1, F(540, 560, 1.05, 560), 9.3, "none");           // aproxima bem devagar com os cartões
   // vídeo 2 (17.6–38.65)
-  blurIn(17.60, 540, 600, 1.06);
-  mv(18.44, F(520, 1150, 1.5, 1120), 0.4, "power3.inOut");          // "vale-presente": zoom no vale na mão
-  mv(18.86, F(560, 1240, 1.5, 1120), 0.45, "sine.inOut");           // acompanha o vale
-  mv(19.84, F(520, 560, 1.15), 0.4);                                // volta ao rosto
-  snap(20.22, 520, 540, 1.28);                                      // "prática"
-  cut(21.22, I); mv(21.72, F(540, 600, 1.1), 5.1, "none");
-  cut(31.22, F(520, 520, 1.0)); mv(31.25, F(520, 520, 1.3), 2.15, "sine.inOut"); // "agradar aquela pessoa": aproxima
-  snap(33.48, 560, 900, 1.0);                                       // "mas não sabe": abre
-  mv(34.40, F(600, 480, 1.4), 0.36, "power3.out");                  // "qual perfume ela gosta": close
-  snap(35.88, 600, 520, 1.12); mv(36.2, F(600, 520, 1.3), 0.75, "sine.inOut"); // "a dica"
+  blurIn(17.60, 540, 600, 1.04);
+  mv(18.44, F(520, 1150, 1.28, 1120), 0.45);              // "vale-presente": zoom no vale na mão
+  mv(18.92, F(560, 1240, 1.28, 1120), 0.45, "sine.inOut");
+  mv(19.84, F(520, 560, 1.06), 0.45);
+  snap(20.22, 520, 540, 1.12);                            // "prática"
+  mv(21.22, I, 0.4);                                       // cartões "como funciona" e "ano inteiro"
+  mv(21.7, F(540, 560, 1.05, 560), 9.4, "none");
+  mv(31.22, F(520, 520, 1.0), 0.3);                       // "agradar aquela pessoa": aproxima devagar
+  mv(31.6, F(520, 520, 1.14), 1.8, "sine.inOut");
+  snap(33.48, 560, 900, 1.0);                             // "mas não sabe"
+  mv(34.40, F(600, 480, 1.18), 0.4, "power3.out");        // "qual perfume ela gosta"
+  snap(35.88, 600, 520, 1.06);                            // "a dica"
+  mv(36.98, I, 0.35);                                      // cartão do vale-presente
   // vídeo 3 (38.65–49.3)
-  blurIn(38.72, 440, 640, 1.06);
-  snap(39.88, 480, 640, 1.42); shake(39.92);                        // "última hora": close + tremida
-  cut(40.62, I); mv(41.12, F(540, 600, 1.1), 5.8, "none");
-  snap(47.00, 540, 960, 1.0);                                       // "para fazer"
-  mv(47.44, F(500, 620, 1.22), 0.5, "sine.inOut");                  // "uma pessoa"
-  snap(48.00, 480, 600, 1.4);                                       // "feliz": close no sorriso
-  mv(48.46, F(600, 1000, 1.0), 0.6, "power2.inOut");                // "neste Natal": abre mostrando perfume e vale
+  blurIn(38.72, 440, 640, 1.03);
+  snap(39.88, 480, 640, 1.18); shake(39.92);              // "última hora"
+  mv(40.62, I, 0.4);                                       // cartões de contato
+  mv(41.1, F(540, 560, 1.04, 560), 5.8, "none");
+  snap(47.00, 540, 960, 1.0);                             // "para fazer"
+  mv(47.44, F(500, 620, 1.1), 0.5, "sine.inOut");         // "uma pessoa"
+  snap(48.00, 480, 600, 1.16);                            // "feliz"
+  mv(48.46, F(600, 1000, 1.0), 0.6);                      // "neste Natal": abre mostrando perfume e vale
 
-  function split(t0, t1) {
-    tl.set("#splitBg", { opacity: 1 }, t0);
-    tl.fromTo(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" },
-      { scale: 0.5, y: 420, clipPath: "inset(0px round 72px)", duration: 0.5, ease: "power3.inOut", immediateRender: false }, t0);
-    tl.fromTo("#camShadow", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t0 + 0.25);
-    tl.set(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" }, t1);
-    tl.set(["#camShadow", "#splitBg"], { opacity: 0 }, t1);
-  }
-  const scene = (sel, t0, t1) => { tl.set(sel, { opacity: 1 }, t0); if (t1) tl.set(sel, { opacity: 0 }, t1); };
-  const rise = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
-  const pop = (sel, t0, t1) => { tl.fromTo(sel, { opacity: 0, y: -24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)", immediateRender: false }, t0);
-    if (t1) tl.to(sel, { opacity: 0, y: -16, duration: 0.16, ease: "power2.in" }, t1 - 0.16); };
-  const slide = (sel, t0, t1) => { tl.fromTo(sel, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, t0);
-    if (t1) tl.set(sel, { opacity: 0 }, t1); };
-  const plateIn = (sel, t0, t1) => { scene("#plate", t0, t1); scene(sel, t0, t1);
-    tl.fromTo(sel, { scale: 1.07 }, { scale: 1, duration: 0.32, ease: "power2.out", immediateRender: false }, t0);
-    tl.fromTo(sel, { scale: 1 }, { scale: 1.035, duration: t1 - t0 - 0.32, ease: "none", immediateRender: false }, t0 + 0.32); };
+  // ---------- ANIMAÇÕES ----------
+  const fin = (sel, t, from, d = 0.36, ease = "back.out(1.5)") => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: d, ease, immediateRender: false }, t);
+  const fout = (sel, t) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.16, ease: "power2.in", immediateRender: false }, t - 0.16);
+  const pop = (sel, t0, t1) => { fin(sel, t0, { y: -24, scale: 0.9 }); if (t1) fout(sel, t1); };
+  const slide = (sel, t0, t1) => { fin(sel, t0, { x: -70 }, 0.4, "back.out(1.4)"); if (t1) fout(sel, t1); };
+  const rise = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+  const panel = (sel, t0, t1) => { fin(sel, t0, { y: 40, scale: 0.95 }, 0.4, "back.out(1.4)"); fout(sel, t1); };
   const shine = (sel, t) => tl.fromTo(sel, { x: 0 }, { x: 1100, duration: 0.9, ease: "power2.inOut", immediateRender: false }, t);
 
-  // S1 (0–5.1): presente? perfume?
+  // S1: presente? perfume?
   pop("#c1", 1.82, 5.16); pop("#c2", 2.74, 5.16);
   // S2: dica
   pop("#c3", 6.98, 7.62);
-  // S3: duas opções (placa)
-  plateIn("#sc3", 7.62, 10.12);
-  rise("#s3a", 7.62, 0.24); rise("#s3b", 8.88); rise("#s3c", 9.28);
-  // S4: split com as duas opções
-  split(10.12, 17.6);
-  rise("#h4", 10.14, 0.3); tl.set("#h4", { opacity: 0 }, 17.6);
-  slide("#r4a", 11.3, 17.6); slide("#r4b", 15.94, 17.6);
-  // S5: vale-presente + prática
+  // S3: duas opções
+  panel("#p3", 7.62, 10.12);
+  tl.fromTo("#s3a", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 7.62);
+  rise("#s3b", 8.88); rise("#s3c", 9.28);
+  // S4: as 2 opções
+  pop("#h4", 10.14, 17.6);
+  slide("#r4a", 10.6, 17.6); slide("#r4b", 15.94, 17.6);
+  // S5: prática
   pop("#c5", 20.22, 21.22);
-  // S6: split — como funciona
-  split(21.22, 26.92);
-  rise("#h6", 21.24, 0.3);
-  slide("#r6a", 21.44, 26.92);
-  tl.fromTo("#cn6a", { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 23.3);
-  slide("#r6b", 23.52, 26.92);
-  tl.fromTo("#cn6b", { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 24.84);
-  slide("#r6c", 25.04, 26.92);
-  tl.set(["#h6", "#cn6a", "#cn6b"], { opacity: 0 }, 26.92);
-  // S7: válido o ano inteiro (placa)
-  plateIn("#sc7", 26.92, 31.22);
-  tl.fromTo("#i7", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 26.94);
-  rise("#s7a", 27.56, 0.26); rise("#s7b", 29.3);
-  rise("#s7c", 30.2);
-  tl.fromTo("#mo span", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2)", stagger: 0.035, immediateRender: false }, 30.3);
+  // S6: como funciona
+  pop("#h6", 21.24, 26.92);
+  slide("#r6a", 21.44, 26.92); slide("#r6b", 23.52, 26.92); slide("#r6c", 25.04, 26.92);
+  // S7: ano inteiro
+  panel("#p7", 26.94, 31.22);
+  tl.fromTo("#s7a", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 26.94);
+  rise("#s7b", 29.3); rise("#s7c", 30.2);
+  tl.fromTo("#mo span", { opacity: 0, y: 16, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2)", stagger: 0.035, immediateRender: false }, 30.3);
   // S8: agradar / qual perfume
   pop("#c8a", 32.1, 35.86); pop("#c8b", 34.4, 35.86);
-  // S9: a dica é o vale-presente (placa)
-  plateIn("#sc9", 36.98, 38.72);
-  rise("#s9a", 36.98, 0.24);
-  tl.fromTo("#gc9", { opacity: 0, y: 80, rotation: 6, scale: 0.85 }, { opacity: 1, y: 0, rotation: -3, scale: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 37.0);
+  // S9: a dica é o vale-presente
+  pop("#s9a", 36.98, 38.72);
+  fin("#gc9", 37.0, { y: 70, rotation: 6, scale: 0.85 }, 0.5, "back.out(1.6)"); fout("#gc9", 38.72);
   shine("#gc9 .shine", 37.4);
-  rise("#s9b", 37.7);
+  pop("#s9b", 37.7, 38.72);
   // S10: última hora
   pop("#c10", 39.88, 40.62);
-  // S11: split — contato, perfume ou vale
-  split(40.62, 47.0);
+  // S11: contato, perfume ou vale
   slide("#r11h", 40.64, 47.0);
   slide("#r11a", 43.16, 47.0);
-  rise("#ou11", 44.42, 0.24); tl.set("#ou11", { opacity: 0 }, 47.0);
+  pop("#ou11", 44.42, 47.0);
   slide("#r11b", 46.18, 47.0);
   // S12: feliz
   pop("#c12", 47.96, V);
   // encerramento
-  scene("#plate", V); scene("#scEnd", V);
-  rise("#hEnd", V + 0.02, 0.28);
-  tl.fromTo("#pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, V + 0.22);
+  tl.fromTo(["#endBg", "#endTint"], { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, V);
+  fin("#endCard", V + 0.02, { y: 40, scale: 0.95 }, 0.34, "back.out(1.4)");
+  tl.fromTo("#pill", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, V + 0.22);
   tl.to("#hRect", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.inOut" }, V + 0.26);
 
   window.__timelines = window.__timelines || {};
