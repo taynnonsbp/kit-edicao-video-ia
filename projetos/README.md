@@ -13,6 +13,7 @@ Os vídeos, áudios, prévias (`snaps*/`), modelos de voz e `node_modules` **nã
 | `2026-11-cashdelivery-3d` | Vídeo do CashDelivery montado com three.js e narração |
 | `2026-11-magabi` | Vídeo do clube Magabi narrado por voz gerada (edge/kokoro), composição HyperFrames |
 | `2026-11-topcard-segredos` | Vídeo "segredos" da Topcard com narração e composição HyperFrames |
+| `2026-12-18-loja` | Reel Oud Club (vale-presente de Natal): 3 takes juntos, legendas brancas com dourado — base do modelo em `produtos/oud-club/` |
 | `2026-11-moda-feminina` | Página do cartão Private Label para moda feminina usada no vídeo |
 
 Os roteiros e fluxos por produto ficam em [`../produtos/`](../produtos/README.md).

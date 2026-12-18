@@ -1,0 +1,5 @@
+VAD: (0.77,7.71) (7.84,12.73)
+[  0.00-  2.50] Não deixe para a última hora.
+[  2.90-  7.32] Entre em contato com a gente, escolha o seu perfume preferido
+[  7.32- 12.44] ou adquira o seu vale-presente para fazer uma pessoa feliz neste Natal.
+30 palavras -> w_c.json

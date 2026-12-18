@@ -1,0 +1,11 @@
+VAD: (1.70,12.16) (12.42,15.00) (15.20,15.68) (17.64,37.47) (37.70,40.83)
+[  1.18-  4.86] A opção do vale-presente é uma opção muito prática.
+[  5.42- 11.76] Você entrega a pessoa e a pessoa vai escolher com a gente qual é o melhor perfume para ela.
+[ 12.52- 13.68] E essa, esse...
+[ 13.68- 15.54] Calma, de novo.
+[ 17.16- 21.22] A opção do vale-presente é uma opção prática.
+[ 21.66- 27.68] Você entrega o vale-presente e a pessoa vem até a gente e escolhe o melhor perfume para ela.
+[ 27.68- 32.14] Essa opção é válida não somente para o Natal, mas para o ano inteiro.
+[ 32.36- 37.12] Se você quer agradar aquela pessoa, mas não sabe qual perfume ela gosta,
+[ 37.38- 40.56] a dica que eu te dou é investe no vale-presente.
+101 palavras -> w_b.json

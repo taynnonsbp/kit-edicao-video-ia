@@ -1,0 +1,6 @@
+VAD: (3.17,11.10) (12.48,14.97) (15.20,18.14) (18.53,23.61)
+[  2.86-  8.14] Está em dúvida sobre qual presente, qual perfume você vai dar para aquela pessoa especial?
+[  8.48- 10.80] Fica comigo nesse vídeo que eu vou te dar uma dica.
+[ 12.12- 14.74] Aqui na loja nós temos duas opções.
+[ 15.04- 23.30] Temos a opção do nosso vale presente e também temos a opção de você escolher os perfumes que já temos por aqui.
+55 palavras -> w_a.json

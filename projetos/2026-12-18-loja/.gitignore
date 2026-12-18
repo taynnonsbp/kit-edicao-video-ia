@@ -1,0 +1,7 @@
+# prévias e saídas regeneráveis (vídeo/imagem só vão para o ramo entregas/)
+*.jpg
+*.png
+*.mkv
+*.log
+comp/node_modules
+comp/public/
