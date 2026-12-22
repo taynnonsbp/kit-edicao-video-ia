@@ -40,6 +40,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
 .dk .orn i { background: #E2C27F; } .dk .orn svg { fill: #E2C27F; }
 
 .bola { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(255,248,230,.16); border: 2px solid rgba(240,207,142,.75); box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 0 40px rgba(255,226,160,.25); display: grid; place-items: center; }
+.bola.cl { background: rgba(255,252,244,.72); border-color: #C79A52; box-shadow: 0 20px 46px rgba(90,60,20,.22); }
 .bola img { width: 190px; height: 190px; object-fit: contain; }
 .cartao { position: absolute; left: 140px; width: 800px; height: 236px; border-radius: 46px; background: rgba(46,30,14,.62); border: 2px solid rgba(240,207,142,.7); box-shadow: 0 30px 70px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.35); display: flex; align-items: center; gap: 40px; padding: 0 44px; }
 .cartao img { width: 176px; height: 176px; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
@@ -55,7 +56,11 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
 #fimv { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 #tag { position: absolute; left: 0; right: 0; top: 1395px; text-align: center; font-family: "FrauncesK", serif; font-style: italic; font-weight: 600; font-size: 78px; line-height: 1.16; letter-spacing: -.02em; color: #8B6325; }
 .chv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-#k6 { transform-origin: 540px 1855px; } #anda { transform-origin: 540px 1700px; } #pele { transform-origin: 906px 1470px; } #f2 { transform-origin: 50% 80%; } .orn svg { transform-origin: 50% 50%; }
+#k6 { transform-origin: 540px 1855px; } #anda { transform-origin: 540px 1700px; } #f2 { transform-origin: 50% 80%; } .orn svg { transform-origin: 50% 50%; }
+#k1, #k2, #k3, #k4, #k5 { transform-origin: 540px 1920px; }
+.lente { position: absolute; left: 260px; top: 332px; width: 560px; height: 560px; border-radius: 50%; overflow: hidden; border: 4px solid #E2C27F; background: radial-gradient(circle at 50% 45%, #e9bd74 0%, #a8752f 55%, #5b3a17 100%); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 70px rgba(255,214,140,.35); }
+.lente img { position: absolute; left: -968px; top: -1590px; width: 1404px; height: 2496px; }
+.lente i { position: absolute; inset: -40%; background: radial-gradient(closest-side, rgba(255,232,178,.75), rgba(255,220,150,0)); }
 </style>
 </head>
 <body>
@@ -80,9 +85,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
     </div></div>
     <!-- 2a: frutas em volta da personagem -->
     <div class="clip" id="s2a" data-start="6.8" data-duration="3.7667" data-track-index="2"><div class="cam">
-      <div class="it sombra" id="fr1" style="left:-40px;top:600px;width:400px"><img src="img/bergamota.png"/></div>
-      <div class="it sombra" id="fr2" style="left:745px;top:560px;width:380px"><img src="img/limao.png"/></div>
-      <div class="it sombra" id="fr3" style="left:-60px;top:1130px;width:330px"><img src="img/laranja.png"/></div>
+      <div class="it sombra" id="fr1" style="left:20px;top:500px;width:440px"><img src="img/bergamota.png"/></div>
+      <div class="it sombra" id="fr2" style="left:620px;top:490px;width:450px"><img src="img/limao.png"/></div>
+      <div class="it sombra" id="fr3" style="left:-50px;top:960px;width:350px"><img src="img/laranja.png"/></div>
     </div></div>
     <!-- 2b: primeira borrifada -->
     <div class="clip" id="s2b" data-start="10.5667" data-duration="2.5667" data-track-index="2"><div class="cam">
@@ -110,8 +115,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
     </div></div>
     <!-- 3c: atrás da personagem -->
     <div class="clip" id="s3c" data-start="20.3333" data-duration="2.6" data-track-index="2"><div class="cam">
-      <div class="it sombra" id="p1" style="left:-120px;top:520px;width:480px"><img src="img/rosa3.png"/></div>
-      <div class="it sombra" id="p2" style="left:745px;top:470px;width:440px"><img src="img/rosa2.png"/></div>
+      <div class="it sombra" id="p1" style="left:-30px;top:500px;width:480px"><img src="img/rosa3.png"/></div>
+      <div class="it sombra" id="p2" style="left:640px;top:490px;width:450px"><img src="img/rosa2.png"/></div>
     </div></div>
     <!-- 3d: florais, frutadas, especiadas -->
     <div class="clip" id="s3d" data-start="22.9333" data-duration="3.8333" data-track-index="2"><div class="cam">
@@ -121,7 +126,17 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
       <div class="it sombra" id="m3" style="left:305px;top:1160px;width:470px"><img src="img/especiarias.png"/></div><div class="rot" id="m3t" style="left:330px;top:1570px">especiadas</div>
     </div></div>
     <!-- 4b: na pele -->
-    <div class="clip" id="s4b" data-start="28.7" data-duration="2.3" data-track-index="2"><div class="cam" id="peleCam"><img class="chv" id="pele" src="img/oficial.png"/><div style="position:absolute;left:-100px;right:-100px;top:-100px;height:620px;background:linear-gradient(180deg,rgba(26,18,11,.92) 35%,rgba(26,18,11,0))"></div></div></div>
+    <div class="clip" id="s4a" data-start="26.7667" data-duration="1.9333" data-track-index="2"><div class="cam">
+      <div class="it luz" id="u1" style="left:0px;top:520px;width:430px"><img src="img/ambar.png"/></div>
+      <div class="it luz" id="u2" style="left:640px;top:500px;width:440px"><img src="img/baunilha.png"/></div>
+    </div></div>
+    <div class="clip" id="s4b" data-start="28.7" data-duration="2.3" data-track-index="2"><div class="cam"><div class="lente" id="pele"><img src="img/oficial.png"/><i id="aura"></i></div></div></div>
+    <!-- 5b: os três momentos de volta -->
+    <div class="clip" id="s5b" data-start="39.2" data-duration="2.7" data-track-index="2"><div class="cam">
+      <div class="bola cl" id="z1" style="left:80px;top:470px"><img src="img/limao.png"/></div>
+      <div class="bola cl" id="z2" style="left:415px;top:370px"><img src="img/rosa3.png"/></div>
+      <div class="bola cl" id="z3" style="left:750px;top:470px"><img src="img/ambar.png"/></div>
+    </div></div>
     <!-- 4c: profundidade -->
     <div class="clip" id="s4c" data-start="31" data-duration="1.8667" data-track-index="2"><div class="cam">
       <div class="cartao" id="cSaida" style="top:470px"><img src="img/limao.png"/><div><b>SAÍDA</b><em>a primeira impressão</em></div></div>
@@ -142,7 +157,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
     <div class="cam" id="k1"><video id="v1" class="clip chv" src="vid/c1.webm" muted playsinline data-start="0" data-duration="4.4667" data-track-index="3"></video></div>
     <div class="cam" id="k2"><video id="v2" class="clip chv" src="vid/c2.webm" muted playsinline data-start="6.8" data-duration="3.7667" data-track-index="3"></video></div>
     <div class="cam" id="k3"><video id="v3" class="clip chv" src="vid/c3.webm" muted playsinline data-start="20.3333" data-duration="2.6" data-track-index="3"></video></div>
-    <div class="cam" id="k4"><video id="v4" class="clip chv" src="vid/c4.webm" muted playsinline data-start="26.7667" data-duration="1.9333" data-track-index="3"></video></div>
+    <div class="cam" id="k4"><video id="v4" class="clip chv" src="vid/c4.webm" muted playsinline data-start="26.7667" data-duration="4.2333" data-track-index="3"></video></div>
     <!-- 5a: caminhando na loja -->
     <div class="lay" id="k6"><div class="lay" id="anda"><div class="clip" id="pe" data-start="36.0667" data-duration="3.1333" data-track-index="4"><div style="position:absolute;left:300px;top:1790px;width:500px;height:100px;background:radial-gradient(closest-side,rgba(60,38,12,.55),rgba(60,38,12,0))"></div></div><video id="v6" class="clip chv" src="vid/c6.webm" muted playsinline data-start="36.0667" data-duration="3.1333" data-track-index="3"></video></div></div>
     <div class="cam" id="k5"><video id="v5" class="clip chv" src="vid/c5.webm" muted playsinline data-start="39.2" data-duration="2.7" data-track-index="3"></video></div>
@@ -170,15 +185,16 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
   <audio id="somfim" src="fim.wav" data-start="41.9" data-duration="{{FIM}}" data-track-index="11" data-volume="1"></audio>
 
 <script src="vendor/gsap.min.js"></script>
+<script>window.__M = (function () { const A = {{MAPA}}; return (t) => { if (t >= A.at(-1)[0]) return A.at(-1)[1] + t - A.at(-1)[0]; let i = 1; while (A[i][0] < t) i++; const [a, x] = A[i - 1], [b, y] = A[i]; return x + (y - x) * (t - a) / (b - a); }; })();</script>
 <script>
 (function () {
   const WORDS = {{WORDS}};
-  const tl = gsap.timeline({ paused: true }), P = (s) => document.querySelector(s);
+  const M = window.__M, cru = gsap.timeline({ paused: true }), P = (s) => document.querySelector(s);
   const IR = { immediateRender: false };
   // ---------- LEGENDAS (bloco inteiro, com fade) ----------
-  const HIDE = [[24.3, 26.7667], [33.55, 36.0667], [41.9, 999]];
+  const HIDE = [[24.3, 26.7667], [33.55, 36.0667], [41.9, 999]].map((x) => x.map(M));
   const KEY = new Set("história,transforma,saída,impressão,frescos,cítricos,leves,coração,evaporam,personalidade,fundo,pele,profundidade,momentos,fragrância,experiência".split(","));
-  const CORTE = [4.4667, 6.8, 10.5667, 13.1333, 16.0333, 17.8, 20.3333, 22.9333, 26.7667, 28.7, 31, 32.8667, 36.0667, 39.2, 41.9];
+  const CORTE = [4.4667, 6.8, 10.5667, 13.1333, 16.0333, 17.8, 20.3333, 22.9333, 26.7667, 28.7, 31, 32.8667, 36.0667, 39.2, 41.9].map(M);
   const hidden = (t) => HIDE.some(([a, b]) => t >= a - .01 && t < b), limpo = (w) => w.replace(/[.,!:…]+$/g, "");
   // quantas palavras em cada bloco (quebra por sentido, nunca mais de 3)
   const BL = { c1: [3, 3, 3, 3, 3, 2, 2, 2, 2, 2], c2: [2, 2, 3, 2, 3, 2, 2, 2, 1, 2, 2, 2, 1, 2], c3: [2, 2, 2, 2, 2, 2, 1, 2, 2, 1, 2, 3, 1, 2, 1, 1, 2], c4: [2, 3, 2, 2, 2, 3, 2, 3, 2, 2, 1, 1, 1, 1, 2], c5: [2, 2, 3, 3, 2, 2, 1, 2, 2] };
@@ -191,12 +207,14 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
     const st = c.words[0].s, nx = ch[i + 1]; let end = c.words.at(-1).e + .35; if (nx && nx.words[0].s < end + .5) end = nx.words[0].s; const hz = HIDE.find(([a]) => a > st); if (hz && end > hz[0]) end = hz[0];
     const ct = CORTE.find((x) => x > c.words.at(-1).e - .06 && x < end); if (ct) end = ct;
     const a = Math.max(0, st - .04), dI = Math.max(.06, Math.min(.18, (end - a) * .4)), o = Math.max(a + dI, end - .12), dO = Math.max(.04, Math.min(.1, end - o));
-    if (i) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dI, ease: "power2.out", ...IR }, a); else el.style.opacity = 1;
-    tl.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dO, ease: "power1.in", ...IR }, o);
+    if (i) cru.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dI, ease: "power2.out", ...IR }, a); else el.style.opacity = 1;
+    cru.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dO, ease: "power1.in", ...IR }, o);
   });
 
+  const lv = (v, t) => ({ ...v, duration: (v.duration ?? .5) >= .9 ? M(t + v.duration) - M(t) : v.duration });
+  const tl = { fromTo: (a, b, c, t) => cru.fromTo(a, b, lv(c, t), M(t)), to: (a, c, t) => cru.to(a, lv(c, t), M(t)), set: (a, c, t) => cru.set(a, c, M(t)) };
   // ---------- AJUDAS ----------
-  const cam = (sel, t0, t1, a, b, x = {}) => tl.fromTo(sel, { scale: a, ...(x.de || {}) }, { scale: b, ...(x.para || {}), duration: t1 - t0, ease: x.ease || "none", ...IR }, t0);
+  const cam = (sel, t0, t1, a, b, x = {}) => cru.fromTo(sel, { scale: a, ...(x.de || {}) }, { scale: b, ...(x.para || {}), duration: M(t1) - M(t0), ease: x.ease || "none", ...IR }, M(t0));
   const oculta = (sel) => document.querySelectorAll(sel).forEach((e) => (e.style.opacity = 0));
   oculta('.tit .cx, .tit .sub, .rot, #tag, .cartao, #r2, #r3');
   const nasce = (sel, t, o = {}) => (oculta(sel), tl).fromTo(sel, { opacity: 0, scale: .55, y: o.y ?? 90, rotation: o.r ?? -14 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: o.d ?? .5, ease: "back.out(1.5)", ...IR }, t);
@@ -206,13 +224,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
     if (sub) tl.fromTo(id + " .sub", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out", ...IR }, sub); };
 
   // ---------- CENA 1 ----------
-  cam("#k1", 0, 2.4, 1.0, 1.05, { de: { y: 40 }, para: { y: 24 } });
-  cam("#k1", 2.4, 2.72, 1.46, 1.38, { de: { y: 380 }, para: { y: 360 }, ease: "power2.out" }); cam("#k1", 2.72, 4.4667, 1.38, 1.43, { de: { y: 360 }, para: { y: 372 } });
+  gsap.set("#k1", { scale: .64 }); cam("#k1", 0, 2.4, .64, .67);
+  cam("#k1", 2.4, 2.72, .78, .74, { ease: "power2.out" }); cam("#k1", 2.72, 4.4667, .74, .76);
   cam("#s1b .cam", 4.4667, 6.8, 1.0, 1.05); titulo("#t1", 4.48, 4.72);
   tl.fromTo("#f1", { scale: 1.14 }, { scale: 1, duration: .5, ease: "power2.out", ...IR }, 4.4667);
   nasce("#o1", 5.1); nasce("#o2", 5.42); nasce("#o3", 5.86);
   // ---------- CENA 2 ----------
-  cam("#k2", 6.8, 7.12, .91, .86, { de: { y: 134 }, para: { y: 130 }, ease: "power2.out" }); cam("#k2", 7.12, 10.5667, .86, .88, { de: { y: 130 }, para: { y: 116 } });
+  cam("#k2", 6.8, 7.12, .67, .63, { ease: "power2.out" }); cam("#k2", 7.12, 9.15, .63, .645); cam("#k2", 9.15, 9.5, .645, .68, { ease: "power2.inOut" }); cam("#k2", 9.5, 10.5667, .68, .69);
   cam("#s2a .cam", 6.8, 10.5667, 1.06, 1); titulo("#t2", 6.92, 7.45);
   [["#fr1", 6.72, 12], ["#fr2", 6.76, -12], ["#fr3", 6.8, 10]].forEach(([s, t, r]) => { nasce(s, t, { y: 160, r: -r * 2, d: .55 }); flutua(s, 7.2, 10.5667, 8, -26, r * .6); });
   cam("#s2b .cam", 10.5667, 13.1333, 1.08, 1); titulo("#t2b", 10.5);
@@ -227,27 +245,30 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
   cam("#s3b .cam", 17.8, 20.3333, 1.05, 1); tl.fromTo("#q1", { scale: .55, rotation: -20 }, { scale: 1.22, rotation: 6, duration: 2.5, ease: "power1.inOut", ...IR }, 17.8);
   flutua("#q2", 17.8, 20.3333, -14, -40, -12); flutua("#q3", 17.8, 20.3333, 16, -44, 12);
   [["#q2", 19.0], ["#q3", 19.3]].forEach(([s, t]) => tl.fromTo(s, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }, { opacity: 0, scale: 1.25, y: -190, filter: "blur(22px)", duration: 1.0, ease: "power1.in", ...IR }, t));
-  cam("#k3", 20.3333, 20.65, .91, .86, { de: { y: 134 }, para: { y: 130 }, ease: "power2.out" }); cam("#k3", 20.65, 22.9333, .86, .88, { de: { y: 130 }, para: { y: 116 } });
+  cam("#k3", 20.3333, 20.65, .67, .63, { ease: "power2.out" }); cam("#k3", 20.65, 22.9333, .63, .655);
   titulo("#t3d", 20.28, 21.45); cam("#s3c .cam", 20.3333, 22.9333, 1.08, 1); tl.fromTo("#p1", { rotation: -24, scale: .8 }, { rotation: 4, scale: 1, duration: 2.6, ease: "power2.out", ...IR }, 20.3333); tl.fromTo("#p2", { rotation: 24, scale: .8 }, { rotation: -4, scale: 1, duration: 2.6, ease: "power2.out", ...IR }, 20.3333);
   cam("#s3d .cam", 22.9333, 26.7667, 1.03, 1); tl.fromTo("#m0", { scale: 1.5, y: 300, rotation: -16 }, { scale: 1.42, y: 290, rotation: -6, duration: 1.35, ease: "none", ...IR }, 22.9333); tl.to("#m0", { scale: 1, y: 0, rotation: 6, duration: .5, ease: "power3.inOut" }, 24.12);
   [["#m1", 24.42], ["#m2", 25.1], ["#m3", 25.82]].forEach(([s, t]) => { nasce(s, t, { d: .45 }); tl.fromTo(s + "t", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .28, ease: "power3.out", ...IR }, t + .06); });
   // ---------- CENA 4 ----------
-  cam("#k4", 26.7667, 27.08, .91, .86, { de: { y: 134 }, para: { y: 130 }, ease: "power2.out" }); cam("#k4", 27.08, 28.7, .86, .88, { de: { y: 130 }, para: { y: 116 } }); titulo("#t4", 26.72, 27.5);
-  tl.fromTo("#pele", {scale: 1.74, x: -352, y: -330 }, { scale: 1.88, x: -366, y: -352, duration: 2.3, ease: "none", ...IR }, 28.7); titulo("#t4b", 28.6);
+  cam("#k4", 26.7667, 27.08, .67, .63, { ease: "power2.out" }); cam("#k4", 27.08, 28.7, .63, .645); titulo("#t4", 26.72, 27.5);
+  cam("#s4a .cam", 26.7667, 28.7, 1.08, 1); tl.fromTo("#u1", { rotation: -18, scale: .8 }, { rotation: 4, scale: 1, duration: 1.93, ease: "power2.out", ...IR }, 26.7667); tl.fromTo("#u2", { rotation: 18, scale: .8 }, { rotation: -4, scale: 1, duration: 1.93, ease: "power2.out", ...IR }, 26.7667);
+  cam("#k4", 28.7, 31, .60, .62);
+  tl.fromTo("#pele", { scale: .7, y: 60 }, { scale: 1, y: 0, duration: .45, ease: "back.out(1.4)", ...IR }, 28.7); tl.fromTo("#pele img", { scale: 1 }, { scale: 1.08, duration: 2.3, ease: "none", ...IR }, 28.7); tl.fromTo("#aura", { x: -330, y: 60, opacity: .3 }, { x: 300, y: -40, opacity: .85, duration: 2.3, ease: "sine.inOut", ...IR }, 28.7); titulo("#t4b", 28.6);
   cam("#s4c .cam", 31, 32.8667, 1.0, 1.04); [["#cSaida", 30.9], ["#cCor", 31.02], ["#cFundo", 31.14]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 130, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .42, ease: "power3.out", ...IR }, t));
   tl.to("#cFundo", { scale: 1.1, y: 34, duration: .45, ease: "back.out(1.7)" }, 31.72); tl.to("#cSaida", { scale: .9, y: 46, opacity: .72, duration: .5, ease: "power2.out" }, 31.72); tl.to("#cCor", { scale: .96, y: 16, opacity: .88, duration: .5, ease: "power2.out" }, 31.72);
   cam("#s4d .cam", 32.8667, 36.0667, 1.04, 1); tl.fromTo("#f4", { scale: 1.3 }, { scale: 1.2, duration: .8, ease: "power2.out", ...IR }, 32.8667); tl.to("#f4", { scale: .86, y: 20, duration: .5, ease: "power3.inOut" }, 33.5);
   [["#n1", 33.78], ["#n2", 34.38], ["#n3", 34.96], ["#n4", 35.46]].forEach(([s, t]) => { nasce(s, t, { d: .42 }); tl.fromTo(s + "t", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .26, ease: "power3.out", ...IR }, t + .05); });
   // ---------- CENA 5 ----------
   tl.fromTo("#lojaCam", { scale: 1.0 }, { scale: 1.07, duration: 3.1333, ease: "none", ...IR }, 36.0667);
-  tl.fromTo("#k6", { scale: .6, y: -340 }, { scale: .95, y: 10, duration: 3.1333, ease: "power1.in", ...IR }, 36.0667);
-  const passo = .52; for (let i = 0; i < 7; i++) { const t = 36.0667 + i * passo; if (t >= 39.19) break; const d = Math.min(passo / 2, (39.2 - t) / 2), g = i % 2 ? .7 : -.7;
-    tl.fromTo("#anda", { y: 9, rotation: -g * .4 }, { y: -10, rotation: g, duration: d, ease: "sine.out", ...IR }, t); tl.to("#anda", { y: 9, rotation: g * .4, duration: d, ease: "sine.in" }, t + d); }
+  tl.fromTo("#k6", { scale: .39, y: -550 }, { scale: .57, y: -370, duration: 3.1333, ease: "power1.in", ...IR }, 36.0667);
+  const passo = .52, w0 = M(36.0667), w1 = M(39.2); for (let i = 0; w0 + i * passo < w1 - .01; i++) { const t = w0 + i * passo, d = Math.min(passo / 2, (w1 - t) / 2), g = i % 2 ? .7 : -.7;
+    cru.fromTo("#anda", { y: 9, rotation: -g * .4 }, { y: -10, rotation: g, duration: d, ease: "sine.out", ...IR }, t); cru.to("#anda", { y: 9, rotation: g * .4, duration: d, ease: "sine.in" }, t + d); }
   tl.set("#lojaBlur", { opacity: 1 }, 39.2); tl.fromTo("#lojaCam", { scale: 1.35, y: 60 }, { scale: 1.42, y: 60, duration: 2.7, ease: "none", ...IR }, 39.2);
-  cam("#k5", 39.2, 39.52, 1.2, 1.12, { de: { y: 150 }, para: { y: 130 }, ease: "power2.out" }); cam("#k5", 39.52, 41.9, 1.12, 1.17, { de: { y: 130 }, para: { y: 140 } });
+  cam("#k5", 39.2, 39.52, .71, .66, { ease: "power2.out" }); cam("#k5", 39.52, 41.9, .66, .69);
+  cam("#s5b .cam", 39.2, 41.9, 1, 1.03); nasce("#z1", 39.25); nasce("#z2", 39.45); nasce("#z3", 39.65);
   tl.fromTo("#tag", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", ...IR }, 42.6);
 
-  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = cru;
 })();
 </script>
 <script>
@@ -256,12 +277,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
   const H = "#", hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   // t0, t1, origem x,y (0–1 de cima), raio inicial, final, cor clara, cor sombra, força, na frente?, idade inicial, vento x
   const C = [
-    [0, 4.4667, .235, .37, .27, .95, "#fff0cf", "#c08a3e", .95, 0, 1.6, .10],
+    [0, 4.4667, .34, .55, .27, .98, "#fff0cf", "#c08a3e", .95, 0, 1.6, .10],
     [4.4667, 6.8, .5, .40, .42, .85, [[4.4667, "#fbf6b8"], [5.35, "#ffd0c8"], [6.05, "#ffd58a"]], [[4.4667, "#c9b64a"], [5.35, "#c9705f"], [6.05, "#a3681f"]], .92, 0, 3, .02],
     [6.8, 10.5667, .5, .62, .35, .7, "#ffffff", "#e3e2a0", .55, 0, 2, .06], [10.5667, 13.1333, .52, .335, .06, .72, "#ffffff", "#bdbb5c", .95, 0, .4, .20], [13.1333, 16.0333, .5, .6, .4, .8, "#ffffff", "#dedb90", .6, 0, 2, -.05],
     [16.0333, 17.8, .5, .5, .35, .6, "#ffffff", "#e9b4a8", .6, 0, 2, .03], [17.8, 20.3333, .5, .20, .20, .70, "#fffef0", "#dccb8a", .62, 1, .8, .03], [20.3333, 26.7667, .5, .55, .4, .9, "#ffffff", "#ecc0b4", .55, 0, 2, .04],
-    [26.7667, 28.7, .235, .42, .30, .7, "#ffe6b0", "#a8702a", .85, 0, 2, .08], [28.7, 31, .42, .30, .25, .8, "#fff0cc", "#c48a3c", .85, 0, 1.2, .05], [31, 36.0667, .5, .55, .5, .95, "#ffdf9e", "#8a5a20", .7, 0, 3, -.04],
-    [36.0667, 39.2, .5, .72, .30, .85, "#fff6e0", "#e0b870", .75, 0, 2, .05], [39.2, 41.9, .235, .40, .22, .9, "#fff4da", "#d2a457", .5, 0, 1.6, .09]];
+    [26.7667, 28.7, .34, .60, .30, .8, "#ffe6b0", "#a8702a", .85, 0, 2, .08], [28.7, 31, .5, .33, .30, .85, "#fff0cc", "#c48a3c", .85, 0, 1.2, .05], [31, 36.0667, .5, .55, .5, .95, "#ffdf9e", "#8a5a20", .7, 0, 3, -.04],
+    [36.0667, 39.2, .5, .72, .30, .85, "#fff6e0", "#e0b870", .75, 0, 2, .05], [39.2, 41.9, .33, .55, .24, .9, "#fff4da", "#d2a457", .5, 0, 1.6, .09]];
+  const M = window.__M; C.forEach((c) => { c[0] = M(c[0]); c[1] = M(c[1]); [6, 7].forEach((k) => Array.isArray(c[k]) && c[k].forEach((x) => (x[0] = M(x[0])))); });
   const cv = document.getElementById("mist"), gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
   const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
   const FS = `precision highp float;uniform vec2 R,O;uniform float T,rd,F,V,S;uniform vec3 A,B;
@@ -279,7 +301,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0
     const mix = (k, t) => { if (!Array.isArray(k)) return hex(k); let v = hex(k[0][1]); for (let i = 1; i < k.length; i++) { const p = Math.max(0, Math.min(1, (t - k[i][0] + .25) / .5)), e = p * p * (3 - 2 * p), n = hex(k[i][1]); v = v.map((x, j) => x + (n[j] - x) * e); } return v; };
     const c = C.find((x) => t >= x[0] - 1e-4 && t < x[1] - 1e-4); cv.style.opacity = c ? 1 : 0;
     if (c && gl) { const p = Math.min(1, (t - c[0]) / (c[1] - c[0])), e = 1 - Math.pow(1 - p, 1.7); cv.style.zIndex = c[9] ? 5 : 1; gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.O, c[2], c[3]); gl.uniform1f(U.T, c[10] + t - c[0]); gl.uniform1f(U.rd, c[4] + (c[5] - c[4]) * e); gl.uniform1f(U.F, c[8]); gl.uniform1f(U.V, c[11]); gl.uniform1f(U.S, 3.1); gl.uniform3fv(U.A, mix(c[6], t)); gl.uniform3fv(U.B, mix(c[7], t)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); }
-    sp.clearRect(0, 0, 1080, 1920); if (t >= 41.9) return; const esc = t < 6.8 || (t >= 26.7667 && t < 36.0667), N = esc ? 70 : t >= 36.0667 ? 46 : 26;
+    sp.clearRect(0, 0, 1080, 1920); if (t >= M(41.9)) return; const esc = t < M(6.8) || (t >= M(26.7667) && t < M(36.0667)), N = esc ? 70 : t >= M(36.0667) ? 46 : 26;
     for (let i = 0; i < N; i++) { const v = 18 + 46 * seed(i, 1), y = 1980 - ((seed(i, 2) * 2060 + v * (t + 9)) % 2060), x = seed(i, 3) * 1080 + 26 * Math.sin(t * (.4 + seed(i, 4)) + i), r = 1.6 + 4.2 * Math.pow(seed(i, 5), 2.4), a = (.35 + .65 * Math.pow(.5 + .5 * Math.sin(t * (1.2 + 2.2 * seed(i, 6)) + i * 2.1), 2)) * (esc ? .85 : .6);
       const g = sp.createRadialGradient(x, y, 0, x, y, r * 3.2), cor = esc ? "255,226,160" : "196,150,74"; g.addColorStop(0, `rgba(${cor},${a})`); g.addColorStop(.3, `rgba(${cor},${a * .55})`); g.addColorStop(1, `rgba(${cor},0)`); sp.fillStyle = g; sp.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); }
   }

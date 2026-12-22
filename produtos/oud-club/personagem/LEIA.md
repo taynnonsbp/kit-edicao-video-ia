@@ -1,4 +1,4 @@
-# Personagem da Oud Club (apresentadora em versão animada)
+# Personagem da Oud Club: Dandara (apresentadora em versão animada)
 
 Usar nos vídeos **explicativos**. Estado em 2026-12-22:
 
@@ -24,12 +24,22 @@ em traço fino e flor) e o relógio preto. O relógio fica sempre nesse mesmo br
 
 Os scripts são os do teste, com caminhos em `/tmp/personagem`: ajustar antes de reusar.
 
+## Tamanho na tela (pedido em 2026-12-22: "a ilustração da Dandara menor")
+Meio corpo entre **0,60 e 0,69** da arte (cabeça abaixo da metade da tela, no máximo 0,76 num corte curto), ancorada embaixo
+(`transform-origin: 540px 1920px`). Caminhando, 0,39 a 0,57, com os pés logo acima da legenda. Nada de close no rosto.
+O espaço de cima é do assunto: frutas, flores, névoa, título. Detalhe do braço aparece numa lente redonda, não ampliando a personagem.
+
 ## Voz
+Pedido de 2026-12-22: **voz mais natural**. Em uso: ElevenLabs modelo `eleven_v3`, voz Matilda
+(`XrExE9yKIg1WjnnlVkGX`), `stability` 0,5, texto inteiro numa chamada só. É a voz liberada no plano gratuito mais próxima da dela em altura e
+timbre. Não acelerar além de 1,05x: encurtar só silêncio longo (`narra.py` e `voz.py` no exemplo). Vozes brasileiras da biblioteca
+pedem plano pago. Um texto de 131 palavras dá ~47 s de fala.
+
 Pedido: usar a voz dela nos vídeos ilustrativos. O teste usa a gravação original. Clonar no ElevenLabs só com a autorização dela.
 
 ## Fala com narração (sem gravação dela)
 `ferramentas/fala.py` transforma cada letra da narração em forma de boca (moldes tirados da gravação real) e usa os movimentos reais de
-cabeça e olhos. Primeiro uso: vídeo "três momentos" (2026-12-22), com a voz padrão do kit (Sarah). Copiar de
+cabeça e olhos. Primeiro uso: vídeo "três momentos" (2026-12-22), refeito com a voz natural (Matilda, v3). Copiar de
 `ferramentas/exemplo-tres-momentos/`: `pessoa.py` (recorte com transparência), `anda.py` (caminhada com pernas alternadas),
 `recorta.py` (ingredientes), `src.html` (cenas, névoa e legendas).
 
