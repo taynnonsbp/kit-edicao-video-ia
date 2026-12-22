@@ -26,3 +26,14 @@ Os scripts são os do teste, com caminhos em `/tmp/personagem`: ajustar antes de
 
 ## Voz
 Pedido: usar a voz dela nos vídeos ilustrativos. O teste usa a gravação original. Clonar no ElevenLabs só com a autorização dela.
+
+## Fala com narração (sem gravação dela)
+`ferramentas/fala.py` transforma cada letra da narração em forma de boca (moldes tirados da gravação real) e usa os movimentos reais de
+cabeça e olhos. Primeiro uso: vídeo "três momentos" (2026-12-22), com a voz padrão do kit (Sarah). Copiar de
+`ferramentas/exemplo-tres-momentos/`: `pessoa.py` (recorte com transparência), `anda.py` (caminhada com pernas alternadas),
+`recorta.py` (ingredientes), `src.html` (cenas, névoa e legendas).
+
+Poses prontas no ramo `entregas/2026-12-22-oud-club-caricatura`: `pose-apontando.png`, `pose-apresentando.png`, `pose-caminhando.png`
+(corpo; a cabeça oficial é colocada por cima, porque o cabelo saiu claro). O rosto é idêntico nas poses de meio corpo: basta animar a base.
+
+Cuidado: no HyperFrames, `transformOrigin` dentro do GSAP é ignorado; definir `transform-origin` no CSS.

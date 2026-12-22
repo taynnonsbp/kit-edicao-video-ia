@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+@font-face { font-family: "GeistK"; src: url("fonts/Geist-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "GeistK"; src: url("fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "FrauncesK"; src: url("fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: block; }
+@font-face { font-family: "FrauncesK"; src: url("fonts/fraunces-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0A; font-family: "GeistK", sans-serif; color: #1C1813; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0E0C0A; }
+.lay { position: absolute; inset: 0; }
+#bgs { z-index: 0; } #mist { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 1; }
+#back { z-index: 2; } #chars { z-index: 3; } #front { z-index: 4; } #spark { position: absolute; inset: 0; z-index: 6; } #titles { z-index: 7; } #caps { z-index: 8; } #fim { z-index: 9; }
+.clip { position: absolute; inset: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+
+.escuro { background: radial-gradient(980px 1080px at 50% 33%, #d3a662 0%, #9a7238 24%, #4a3318 56%, #0E0C0A 100%); }
+.fresco { background: radial-gradient(1000px 1200px at 50% 42%, #fffef6 0%, #f8f5da 48%, #e6e3ab 100%); }
+.rosa   { background: radial-gradient(1000px 1200px at 50% 42%, #fffaf7 0%, #fbeae3 50%, #eec8bf 100%); }
+.ambar  { background: radial-gradient(980px 1150px at 50% 44%, #d9a557 0%, #94662c 32%, #4a3015 66%, #1a120b 100%); }
+.loja { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; object-fit: cover; }
+
+.it { position: absolute; }
+.it > img { display: block; width: 100%; height: auto; }
+.sombra { filter: drop-shadow(0 26px 34px rgba(60,38,12,.26)); }
+.luz { filter: drop-shadow(0 0 46px rgba(255,214,140,.55)) drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
+.rot { position: absolute; width: 420px; text-align: center; font-family: "FrauncesK", serif; font-style: italic; font-weight: 600; font-size: 74px; letter-spacing: -.015em; line-height: 1.1; color: #8B6325; }
+.dk .rot, .dk.rot { color: #F3DCA8; text-shadow: 0 3px 18px rgba(0,0,0,.6); }
+
+.tit { position: absolute; left: 0; right: 0; top: 180px; text-align: center; }
+.tit .cx { font-weight: 600; font-size: 58px; letter-spacing: .24em; margin-right: -.24em; white-space: nowrap; color: #1C1813; }
+.tit .sub { font-family: "FrauncesK", serif; font-style: italic; font-weight: 600; font-size: 118px; letter-spacing: -.025em; line-height: 1.12; white-space: nowrap; color: #8B6325; padding-bottom: .1em; }
+.tit.dk .cx { color: #F7EFDF; text-shadow: 0 3px 20px rgba(0,0,0,.55); } .tit.dk .sub { color: #F0CF8E; text-shadow: 0 4px 24px rgba(0,0,0,.55); }
+.orn { position: relative; width: 460px; height: 34px; margin: 14px auto 4px; }
+.orn i { position: absolute; top: 16px; height: 2px; width: 196px; background: #B98D4B; }
+.orn i.l { left: 0; transform-origin: 100% 50%; } .orn i.r { right: 0; transform-origin: 0 50%; }
+.orn svg { position: absolute; left: 213px; top: 0; width: 34px; height: 34px; fill: #B98D4B; }
+.dk .orn i { background: #E2C27F; } .dk .orn svg { fill: #E2C27F; }
+
+.bola { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(255,248,230,.16); border: 2px solid rgba(240,207,142,.75); box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 0 40px rgba(255,226,160,.25); display: grid; place-items: center; }
+.bola img { width: 190px; height: 190px; object-fit: contain; }
+.cartao { position: absolute; left: 140px; width: 800px; height: 236px; border-radius: 46px; background: rgba(46,30,14,.62); border: 2px solid rgba(240,207,142,.7); box-shadow: 0 30px 70px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.35); display: flex; align-items: center; gap: 40px; padding: 0 44px; }
+.cartao img { width: 176px; height: 176px; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
+.cartao b { font-weight: 600; font-size: 56px; letter-spacing: .2em; color: #F7EFDF; }
+.cartao em { display: block; font-family: "FrauncesK", serif; font-style: italic; font-weight: 500; font-size: 48px; color: #F0CF8E; }
+#cFundo { background: linear-gradient(120deg, rgba(139,99,37,.95), rgba(226,194,127,.95) 55%, rgba(159,123,67,.95)); border-color: #fbe7bb; }
+#cFundo b { color: #1C1813; } #cFundo em { color: #3a260c; }
+
+.chunk { position: absolute; left: 0; right: 0; top: 1470px; height: 120px; display: flex; justify-content: center; opacity: 0; }
+.pill { display: flex; align-items: baseline; gap: 0 17px; height: 112px; padding: 14px 38px 0; border-radius: 30px; background: rgba(28,24,19,.86); white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,.2); }
+.cw { font-weight: 600; font-size: 62px; line-height: 80px; color: #fff; letter-spacing: -.015em; }
+.cw.k { font-family: "FrauncesK", serif; font-style: italic; font-size: 70px; color: #F0CF8E; }
+#fimv { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#tag { position: absolute; left: 0; right: 0; top: 1395px; text-align: center; font-family: "FrauncesK", serif; font-style: italic; font-weight: 600; font-size: 78px; line-height: 1.16; letter-spacing: -.02em; color: #8B6325; }
+.chv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#k6 { transform-origin: 540px 1855px; } #anda { transform-origin: 540px 1700px; } #pele { transform-origin: 906px 1470px; } #f2 { transform-origin: 50% 80%; } .orn svg { transform-origin: 50% 50%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR}}" data-fps="30">
+
+  <div id="bgs" class="lay">
+    <div id="b1" class="clip escuro" data-start="0" data-duration="6.8" data-track-index="0"></div>
+    <div id="b2" class="clip fresco" data-start="6.8" data-duration="9.2333" data-track-index="0"></div>
+    <div id="b3" class="clip rosa" data-start="16.0333" data-duration="10.7333" data-track-index="0"></div>
+    <div id="b4" class="clip ambar" data-start="26.7667" data-duration="9.3" data-track-index="0"></div>
+    <div id="b5" class="clip" data-start="36.0667" data-duration="5.8333" data-track-index="0"><div class="cam" id="lojaCam"><img class="loja" id="lojaImg" src="img/loja.png"/><img class="loja" id="lojaBlur" src="img/loja_blur.jpg" style="opacity:0"/></div></div>
+  </div>
+  <canvas id="mist" width="432" height="768"></canvas>
+
+  <div id="back" class="lay">
+    <!-- 1b: o frasco e os três momentos -->
+    <div class="clip" id="s1b" data-start="4.4667" data-duration="2.3333" data-track-index="2"><div class="cam">
+      <div class="it luz" id="f1" style="left:270px;top:560px;width:540px"><img src="img/frasco.png"/></div>
+      <div class="bola" id="o1" style="left:95px;top:1150px"><img src="img/limao.png"/></div>
+      <div class="bola" id="o2" style="left:415px;top:1190px"><img src="img/rosa3.png"/></div>
+      <div class="bola" id="o3" style="left:735px;top:1150px"><img src="img/ambar.png"/></div>
+    </div></div>
+    <!-- 2a: frutas em volta da personagem -->
+    <div class="clip" id="s2a" data-start="6.8" data-duration="3.7667" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="fr1" style="left:-40px;top:600px;width:400px"><img src="img/bergamota.png"/></div>
+      <div class="it sombra" id="fr2" style="left:745px;top:560px;width:380px"><img src="img/limao.png"/></div>
+      <div class="it sombra" id="fr3" style="left:-60px;top:1130px;width:330px"><img src="img/laranja.png"/></div>
+    </div></div>
+    <!-- 2b: primeira borrifada -->
+    <div class="clip" id="s2b" data-start="10.5667" data-duration="2.5667" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="f2" style="left:250px;top:600px;width:600px"><img src="img/frasco.png"/></div>
+      <div class="it sombra" id="g1" style="left:-70px;top:1010px;width:420px"><img src="img/laranja.png"/></div>
+      <div class="it sombra" id="g2" style="left:735px;top:960px;width:420px"><img src="img/limao.png"/></div>
+    </div></div>
+    <!-- 2c: cítricos -->
+    <div class="clip" id="s2c" data-start="13.1333" data-duration="2.9" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="h1" style="left:30px;top:420px;width:620px"><img src="img/bergamota.png"/></div>
+      <div class="it sombra" id="h2" style="left:450px;top:760px;width:620px"><img src="img/limao.png"/></div>
+      <div class="it sombra" id="h3" style="left:40px;top:960px;width:470px"><img src="img/laranja.png"/></div>
+    </div></div>
+    <!-- 3a: a rosa abre -->
+    <div class="clip" id="s3a" data-start="16.0333" data-duration="1.7667" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="r1" style="left:-185px;top:640px;width:1450px"><img src="img/rosa1.png"/></div>
+      <div class="it sombra" id="r2" style="left:170px;top:590px;width:740px"><img src="img/rosa2.png"/></div>
+      <div class="it sombra" id="r3" style="left:130px;top:570px;width:820px"><img src="img/rosa3.png"/></div>
+    </div></div>
+    <!-- 3b: a saída evapora, o coração aparece -->
+    <div class="clip" id="s3b" data-start="17.8" data-duration="2.5333" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="q1" style="left:240px;top:760px;width:600px"><img src="img/rosa3.png"/></div>
+      <div class="it sombra" id="q2" style="left:40px;top:330px;width:480px"><img src="img/limao.png"/></div>
+      <div class="it sombra" id="q3" style="left:560px;top:370px;width:480px"><img src="img/bergamota.png"/></div>
+    </div></div>
+    <!-- 3c: atrás da personagem -->
+    <div class="clip" id="s3c" data-start="20.3333" data-duration="2.6" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="p1" style="left:-120px;top:520px;width:480px"><img src="img/rosa3.png"/></div>
+      <div class="it sombra" id="p2" style="left:745px;top:470px;width:440px"><img src="img/rosa2.png"/></div>
+    </div></div>
+    <!-- 3d: florais, frutadas, especiadas -->
+    <div class="clip" id="s3d" data-start="22.9333" data-duration="3.8333" data-track-index="2"><div class="cam">
+      <div class="it sombra" id="m0" style="left:300px;top:240px;width:480px"><img src="img/rosa3.png"/></div>
+      <div class="it sombra" id="m1" style="left:35px;top:690px;width:490px"><img src="img/jasmim.png"/></div><div class="rot" id="m1t" style="left:70px;top:1130px">florais</div>
+      <div class="it sombra" id="m2" style="left:555px;top:690px;width:490px"><img src="img/frutas.png"/></div><div class="rot" id="m2t" style="left:590px;top:1130px">frutadas</div>
+      <div class="it sombra" id="m3" style="left:305px;top:1160px;width:470px"><img src="img/especiarias.png"/></div><div class="rot" id="m3t" style="left:330px;top:1570px">especiadas</div>
+    </div></div>
+    <!-- 4b: na pele -->
+    <div class="clip" id="s4b" data-start="28.7" data-duration="2.3" data-track-index="2"><div class="cam" id="peleCam"><img class="chv" id="pele" src="img/oficial.png"/><div style="position:absolute;left:-100px;right:-100px;top:-100px;height:620px;background:linear-gradient(180deg,rgba(26,18,11,.92) 35%,rgba(26,18,11,0))"></div></div></div>
+    <!-- 4c: profundidade -->
+    <div class="clip" id="s4c" data-start="31" data-duration="1.8667" data-track-index="2"><div class="cam">
+      <div class="cartao" id="cSaida" style="top:470px"><img src="img/limao.png"/><div><b>SAÍDA</b><em>a primeira impressão</em></div></div>
+      <div class="cartao" id="cCor" style="top:760px"><img src="img/rosa3.png"/><div><b>CORAÇÃO</b><em>a personalidade</em></div></div>
+      <div class="cartao" id="cFundo" style="top:1050px"><img src="img/ambar.png"/><div><b>FUNDO</b><em>a profundidade</em></div></div>
+    </div></div>
+    <!-- 4d: ingredientes -->
+    <div class="clip dk" id="s4d" data-start="32.8667" data-duration="3.2" data-track-index="2"><div class="cam">
+      <div class="it luz" id="f4" style="left:310px;top:700px;width:460px"><img src="img/frasco.png"/></div>
+      <div class="it luz" id="n1" style="left:15px;top:330px;width:470px"><img src="img/madeira.png"/></div><div class="rot" id="n1t" style="left:35px;top:735px">madeiras</div>
+      <div class="it luz" id="n2" style="left:595px;top:330px;width:470px"><img src="img/baunilha.png"/></div><div class="rot" id="n2t" style="left:625px;top:735px">baunilha</div>
+      <div class="it luz" id="n3" style="left:30px;top:1050px;width:410px"><img src="img/algodao.png"/></div><div class="rot" id="n3t" style="left:25px;top:1430px">musk</div>
+      <div class="it luz" id="n4" style="left:600px;top:1020px;width:470px"><img src="img/ambar.png"/></div><div class="rot" id="n4t" style="left:635px;top:1430px">âmbar</div>
+    </div></div>
+  </div>
+
+  <div id="chars" class="lay">
+    <div class="cam" id="k1"><video id="v1" class="clip chv" src="vid/c1.webm" muted playsinline data-start="0" data-duration="4.4667" data-track-index="3"></video></div>
+    <div class="cam" id="k2"><video id="v2" class="clip chv" src="vid/c2.webm" muted playsinline data-start="6.8" data-duration="3.7667" data-track-index="3"></video></div>
+    <div class="cam" id="k3"><video id="v3" class="clip chv" src="vid/c3.webm" muted playsinline data-start="20.3333" data-duration="2.6" data-track-index="3"></video></div>
+    <div class="cam" id="k4"><video id="v4" class="clip chv" src="vid/c4.webm" muted playsinline data-start="26.7667" data-duration="1.9333" data-track-index="3"></video></div>
+    <!-- 5a: caminhando na loja -->
+    <div class="lay" id="k6"><div class="lay" id="anda"><div class="clip" id="pe" data-start="36.0667" data-duration="3.1333" data-track-index="4"><div style="position:absolute;left:300px;top:1790px;width:500px;height:100px;background:radial-gradient(closest-side,rgba(60,38,12,.55),rgba(60,38,12,0))"></div></div><video id="v6" class="clip chv" src="vid/c6.webm" muted playsinline data-start="36.0667" data-duration="3.1333" data-track-index="3"></video></div></div>
+    <div class="cam" id="k5"><video id="v5" class="clip chv" src="vid/c5.webm" muted playsinline data-start="39.2" data-duration="2.7" data-track-index="3"></video></div>
+  </div>
+
+  <canvas id="spark" width="1080" height="1920"></canvas>
+
+  <div id="titles" class="lay">
+    <div class="clip" id="t1c" data-start="4.4667" data-duration="2.3333" data-track-index="5"><div class="tit dk" id="t1"><div class="cx" style="letter-spacing:.2em">UM PERFUME,</div>{{ORN}}<div class="sub">três momentos.</div></div></div>
+    <div class="clip" id="t2c" data-start="6.8" data-duration="3.7667" data-track-index="5"><div class="tit" id="t2"><div class="cx">NOTAS DE SAÍDA</div>{{ORN}}<div class="sub" style="font-size:102px;line-height:1.28">A primeira impressão</div></div></div>
+    <div class="clip" id="t2bc" data-start="10.5667" data-duration="5.4667" data-track-index="5"><div class="tit" id="t2b"><div class="cx">NOTAS DE SAÍDA</div>{{ORN}}</div></div>
+    <div class="clip" id="t3c" data-start="16.0333" data-duration="1.7667" data-track-index="5"><div class="tit" id="t3"><div class="cx">NOTAS DE CORAÇÃO</div>{{ORN}}<div class="sub">A personalidade</div></div></div>
+    <div class="clip" id="t3dc" data-start="20.3333" data-duration="2.6" data-track-index="5"><div class="tit" id="t3d"><div class="cx">NOTAS DE CORAÇÃO</div>{{ORN}}<div class="sub">A personalidade</div></div></div>
+    <div class="clip" id="t4c" data-start="26.7667" data-duration="1.9333" data-track-index="5"><div class="tit dk" id="t4"><div class="cx">NOTAS DE FUNDO</div>{{ORN}}<div class="sub">A profundidade</div></div></div>
+    <div class="clip" id="t4bc" data-start="28.7" data-duration="4.1667" data-track-index="5"><div class="tit dk" id="t4b"><div class="cx">NOTAS DE FUNDO</div>{{ORN}}</div></div>
+  </div>
+
+  <div id="caps" class="lay"></div>
+
+  <div id="fim" class="lay">
+    <video id="fimv" class="clip" src="vid/fim.mp4" muted playsinline data-start="41.9" data-duration="{{FIM}}" data-track-index="7"></video>
+    <div class="clip" id="tagc" data-start="41.9" data-duration="{{FIM}}" data-track-index="8"><div id="tag">Descubra a fragrância<br>que conta a sua história.</div></div>
+  </div>
+  <audio id="voz" src="voz.wav" data-start="0" data-duration="41.9" data-track-index="10" data-volume="1"></audio>
+  <audio id="somfim" src="fim.wav" data-start="41.9" data-duration="{{FIM}}" data-track-index="11" data-volume="1"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const WORDS = {{WORDS}};
+  const tl = gsap.timeline({ paused: true }), P = (s) => document.querySelector(s);
+  const IR = { immediateRender: false };
+  // ---------- LEGENDAS (bloco inteiro, com fade) ----------
+  const HIDE = [[24.3, 26.7667], [33.55, 36.0667], [41.9, 999]];
+  const KEY = new Set("história,transforma,saída,impressão,frescos,cítricos,leves,coração,evaporam,personalidade,fundo,pele,profundidade,momentos,fragrância,experiência".split(","));
+  const CORTE = [4.4667, 6.8, 10.5667, 13.1333, 16.0333, 17.8, 20.3333, 22.9333, 26.7667, 28.7, 31, 32.8667, 36.0667, 39.2, 41.9];
+  const hidden = (t) => HIDE.some(([a, b]) => t >= a - .01 && t < b), limpo = (w) => w.replace(/[.,!:…]+$/g, "");
+  // quantas palavras em cada bloco (quebra por sentido, nunca mais de 3)
+  const BL = { c1: [3, 3, 3, 3, 3, 2, 2, 2, 2, 2], c2: [2, 2, 3, 2, 3, 2, 2, 2, 1, 2, 2, 2, 1, 2], c3: [2, 2, 2, 2, 2, 2, 1, 2, 2, 1, 2, 3, 1, 2, 1, 1, 2], c4: [2, 3, 2, 2, 2, 3, 2, 3, 2, 2, 1, 1, 1, 1, 2], c5: [2, 2, 3, 3, 2, 2, 1, 2, 2] };
+  const ch = []; for (const k in BL) { const w = WORDS.filter((x) => x.c === k); let i = 0; BL[k].forEach((n) => { const g = w.slice(i, i + n); i += n; if (g.length && !hidden(g[0].s)) ch.push({ words: g }); }); if (i !== w.length) console.error("legenda " + k + " " + i + "/" + w.length); }
+  const caps = P("#caps");
+  ch.forEach((c, i) => {
+    const el = document.createElement("div"), pl = document.createElement("div"); el.className = "chunk"; pl.className = "pill"; el.appendChild(pl);
+    c.words.forEach((w) => { const s = document.createElement("span"), t = /[?]$/.test(w.w) ? w.w : limpo(w.w); s.className = "cw" + (KEY.has(limpo(w.w).replace("?", "").toLowerCase()) ? " k" : ""); s.textContent = t; pl.appendChild(s); });
+    caps.appendChild(el);
+    const st = c.words[0].s, nx = ch[i + 1]; let end = c.words.at(-1).e + .35; if (nx && nx.words[0].s < end + .5) end = nx.words[0].s; const hz = HIDE.find(([a]) => a > st); if (hz && end > hz[0]) end = hz[0];
+    const ct = CORTE.find((x) => x > c.words.at(-1).e - .06 && x < end); if (ct) end = ct;
+    const a = Math.max(0, st - .04), dI = Math.max(.06, Math.min(.18, (end - a) * .4)), o = Math.max(a + dI, end - .12), dO = Math.max(.04, Math.min(.1, end - o));
+    if (i) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dI, ease: "power2.out", ...IR }, a); else el.style.opacity = 1;
+    tl.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dO, ease: "power1.in", ...IR }, o);
+  });
+
+  // ---------- AJUDAS ----------
+  const cam = (sel, t0, t1, a, b, x = {}) => tl.fromTo(sel, { scale: a, ...(x.de || {}) }, { scale: b, ...(x.para || {}), duration: t1 - t0, ease: x.ease || "none", ...IR }, t0);
+  const oculta = (sel) => document.querySelectorAll(sel).forEach((e) => (e.style.opacity = 0));
+  oculta('.tit .cx, .tit .sub, .rot, #tag, .cartao, #r2, #r3');
+  const nasce = (sel, t, o = {}) => (oculta(sel), tl).fromTo(sel, { opacity: 0, scale: .55, y: o.y ?? 90, rotation: o.r ?? -14 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: o.d ?? .5, ease: "back.out(1.5)", ...IR }, t);
+  const flutua = (sel, t0, t1, dx, dy, r) => tl.fromTo(sel + " > img", { x: 0, y: 0, rotation: 0 }, { x: dx, y: dy, rotation: r, duration: t1 - t0, ease: "sine.inOut", ...IR }, t0);
+  const titulo = (id, t, sub) => { tl.fromTo(id + " .cx", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .32, ease: "power3.out", ...IR }, t);
+    tl.fromTo(id + " .orn i", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out", ...IR }, t + .08); tl.fromTo(id + " .orn svg", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: .45, ease: "back.out(2)", ...IR }, t + .05);
+    if (sub) tl.fromTo(id + " .sub", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .42, ease: "power3.out", ...IR }, sub); };
+
+  // ---------- CENA 1 ----------
+  cam("#k1", 0, 2.4, 1.0, 1.05, { de: { y: 40 }, para: { y: 24 } });
+  cam("#k1", 2.4, 2.72, 1.46, 1.38, { de: { y: 380 }, para: { y: 360 }, ease: "power2.out" }); cam("#k1", 2.72, 4.4667, 1.38, 1.43, { de: { y: 360 }, para: { y: 372 } });
+  cam("#s1b .cam", 4.4667, 6.8, 1.0, 1.05); titulo("#t1", 4.48, 4.72);
+  tl.fromTo("#f1", { scale: 1.14 }, { scale: 1, duration: .5, ease: "power2.out", ...IR }, 4.4667);
+  nasce("#o1", 5.1); nasce("#o2", 5.42); nasce("#o3", 5.86);
+  // ---------- CENA 2 ----------
+  cam("#k2", 6.8, 7.12, .91, .86, { de: { y: 134 }, para: { y: 130 }, ease: "power2.out" }); cam("#k2", 7.12, 10.5667, .86, .88, { de: { y: 130 }, para: { y: 116 } });
+  cam("#s2a .cam", 6.8, 10.5667, 1.06, 1); titulo("#t2", 6.92, 7.45);
+  [["#fr1", 6.72, 12], ["#fr2", 6.76, -12], ["#fr3", 6.8, 10]].forEach(([s, t, r]) => { nasce(s, t, { y: 160, r: -r * 2, d: .55 }); flutua(s, 7.2, 10.5667, 8, -26, r * .6); });
+  cam("#s2b .cam", 10.5667, 13.1333, 1.08, 1); titulo("#t2b", 10.5);
+  tl.fromTo("#f2", { rotation: 0, scale: 1.1 }, { rotation: -7, scale: 1, duration: .6, ease: "power2.out", ...IR }, 10.5667); flutua("#g1", 10.5667, 13.1333, 14, -34, 16); flutua("#g2", 10.5667, 13.1333, -12, -28, -10);
+  cam("#s2c .cam", 13.1333, 16.0333, 1.0, 1.06); nasce("#h1", 13.03, { y: 120 }); nasce("#h2", 14.6, { y: -260, r: 30, d: .55 }); nasce("#h3", 13.9, { y: 200, r: -40, d: .55 });
+  flutua("#h1", 13.5, 16.0333, 10, -30, 7); flutua("#h3", 14.3, 16.0333, 6, -30, 30); flutua("#h2", 15.15, 16.0333, -4, -34, -6);
+  // ---------- CENA 3 ----------
+  titulo("#t3", 16.0, 17.0); cam("#s3a .cam", 16.0333, 17.8, 1, 1.05);
+  tl.fromTo("#r1", { opacity: 1, scale: .86 }, { scale: 1, duration: .62, ease: "power1.inOut", ...IR }, 16.0333); tl.to("#r1", { opacity: 0, duration: .22 }, 16.6);
+  tl.fromTo("#r2", { opacity: 0, scale: .78, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: .46, ease: "power2.out", ...IR }, 16.5); tl.to("#r2", { opacity: 0, duration: .24 }, 17.12);
+  tl.fromTo("#r3", { opacity: 0, scale: .74, rotation: -14 }, { opacity: 1, scale: 1, rotation: 0, duration: .66, ease: "back.out(1.3)", ...IR }, 17.0);
+  cam("#s3b .cam", 17.8, 20.3333, 1.05, 1); tl.fromTo("#q1", { scale: .55, rotation: -20 }, { scale: 1.22, rotation: 6, duration: 2.5, ease: "power1.inOut", ...IR }, 17.8);
+  flutua("#q2", 17.8, 20.3333, -14, -40, -12); flutua("#q3", 17.8, 20.3333, 16, -44, 12);
+  [["#q2", 19.0], ["#q3", 19.3]].forEach(([s, t]) => tl.fromTo(s, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }, { opacity: 0, scale: 1.25, y: -190, filter: "blur(22px)", duration: 1.0, ease: "power1.in", ...IR }, t));
+  cam("#k3", 20.3333, 20.65, .91, .86, { de: { y: 134 }, para: { y: 130 }, ease: "power2.out" }); cam("#k3", 20.65, 22.9333, .86, .88, { de: { y: 130 }, para: { y: 116 } });
+  titulo("#t3d", 20.28, 21.45); cam("#s3c .cam", 20.3333, 22.9333, 1.08, 1); tl.fromTo("#p1", { rotation: -24, scale: .8 }, { rotation: 4, scale: 1, duration: 2.6, ease: "power2.out", ...IR }, 20.3333); tl.fromTo("#p2", { rotation: 24, scale: .8 }, { rotation: -4, scale: 1, duration: 2.6, ease: "power2.out", ...IR }, 20.3333);
+  cam("#s3d .cam", 22.9333, 26.7667, 1.03, 1); tl.fromTo("#m0", { scale: 1.5, y: 300, rotation: -16 }, { scale: 1.42, y: 290, rotation: -6, duration: 1.35, ease: "none", ...IR }, 22.9333); tl.to("#m0", { scale: 1, y: 0, rotation: 6, duration: .5, ease: "power3.inOut" }, 24.12);
+  [["#m1", 24.42], ["#m2", 25.1], ["#m3", 25.82]].forEach(([s, t]) => { nasce(s, t, { d: .45 }); tl.fromTo(s + "t", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .28, ease: "power3.out", ...IR }, t + .06); });
+  // ---------- CENA 4 ----------
+  cam("#k4", 26.7667, 27.08, .91, .86, { de: { y: 134 }, para: { y: 130 }, ease: "power2.out" }); cam("#k4", 27.08, 28.7, .86, .88, { de: { y: 130 }, para: { y: 116 } }); titulo("#t4", 26.72, 27.5);
+  tl.fromTo("#pele", {scale: 1.74, x: -352, y: -330 }, { scale: 1.88, x: -366, y: -352, duration: 2.3, ease: "none", ...IR }, 28.7); titulo("#t4b", 28.6);
+  cam("#s4c .cam", 31, 32.8667, 1.0, 1.04); [["#cSaida", 30.9], ["#cCor", 31.02], ["#cFundo", 31.14]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 130, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .42, ease: "power3.out", ...IR }, t));
+  tl.to("#cFundo", { scale: 1.1, y: 34, duration: .45, ease: "back.out(1.7)" }, 31.72); tl.to("#cSaida", { scale: .9, y: 46, opacity: .72, duration: .5, ease: "power2.out" }, 31.72); tl.to("#cCor", { scale: .96, y: 16, opacity: .88, duration: .5, ease: "power2.out" }, 31.72);
+  cam("#s4d .cam", 32.8667, 36.0667, 1.04, 1); tl.fromTo("#f4", { scale: 1.3 }, { scale: 1.2, duration: .8, ease: "power2.out", ...IR }, 32.8667); tl.to("#f4", { scale: .86, y: 20, duration: .5, ease: "power3.inOut" }, 33.5);
+  [["#n1", 33.78], ["#n2", 34.38], ["#n3", 34.96], ["#n4", 35.46]].forEach(([s, t]) => { nasce(s, t, { d: .42 }); tl.fromTo(s + "t", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .26, ease: "power3.out", ...IR }, t + .05); });
+  // ---------- CENA 5 ----------
+  tl.fromTo("#lojaCam", { scale: 1.0 }, { scale: 1.07, duration: 3.1333, ease: "none", ...IR }, 36.0667);
+  tl.fromTo("#k6", { scale: .6, y: -340 }, { scale: .95, y: 10, duration: 3.1333, ease: "power1.in", ...IR }, 36.0667);
+  const passo = .52; for (let i = 0; i < 7; i++) { const t = 36.0667 + i * passo; if (t >= 39.19) break; const d = Math.min(passo / 2, (39.2 - t) / 2), g = i % 2 ? .7 : -.7;
+    tl.fromTo("#anda", { y: 9, rotation: -g * .4 }, { y: -10, rotation: g, duration: d, ease: "sine.out", ...IR }, t); tl.to("#anda", { y: 9, rotation: g * .4, duration: d, ease: "sine.in" }, t + d); }
+  tl.set("#lojaBlur", { opacity: 1 }, 39.2); tl.fromTo("#lojaCam", { scale: 1.35, y: 60 }, { scale: 1.42, y: 60, duration: 2.7, ease: "none", ...IR }, 39.2);
+  cam("#k5", 39.2, 39.52, 1.2, 1.12, { de: { y: 150 }, para: { y: 130 }, ease: "power2.out" }); cam("#k5", 39.52, 41.9, 1.12, 1.17, { de: { y: 130 }, para: { y: 140 } });
+  tl.fromTo("#tag", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", ...IR }, 42.6);
+
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script>
+<script>
+// ---------- NÉVOA DE PERFUME (WebGL) e BRILHOS: só dependem do tempo ----------
+(function () {
+  const H = "#", hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  // t0, t1, origem x,y (0–1 de cima), raio inicial, final, cor clara, cor sombra, força, na frente?, idade inicial, vento x
+  const C = [
+    [0, 4.4667, .235, .37, .27, .95, "#fff0cf", "#c08a3e", .95, 0, 1.6, .10],
+    [4.4667, 6.8, .5, .40, .42, .85, [[4.4667, "#fbf6b8"], [5.35, "#ffd0c8"], [6.05, "#ffd58a"]], [[4.4667, "#c9b64a"], [5.35, "#c9705f"], [6.05, "#a3681f"]], .92, 0, 3, .02],
+    [6.8, 10.5667, .5, .62, .35, .7, "#ffffff", "#e3e2a0", .55, 0, 2, .06], [10.5667, 13.1333, .52, .335, .06, .72, "#ffffff", "#bdbb5c", .95, 0, .4, .20], [13.1333, 16.0333, .5, .6, .4, .8, "#ffffff", "#dedb90", .6, 0, 2, -.05],
+    [16.0333, 17.8, .5, .5, .35, .6, "#ffffff", "#e9b4a8", .6, 0, 2, .03], [17.8, 20.3333, .5, .20, .20, .70, "#fffef0", "#dccb8a", .62, 1, .8, .03], [20.3333, 26.7667, .5, .55, .4, .9, "#ffffff", "#ecc0b4", .55, 0, 2, .04],
+    [26.7667, 28.7, .235, .42, .30, .7, "#ffe6b0", "#a8702a", .85, 0, 2, .08], [28.7, 31, .42, .30, .25, .8, "#fff0cc", "#c48a3c", .85, 0, 1.2, .05], [31, 36.0667, .5, .55, .5, .95, "#ffdf9e", "#8a5a20", .7, 0, 3, -.04],
+    [36.0667, 39.2, .5, .72, .30, .85, "#fff6e0", "#e0b870", .75, 0, 2, .05], [39.2, 41.9, .235, .40, .22, .9, "#fff4da", "#d2a457", .5, 0, 1.6, .09]];
+  const cv = document.getElementById("mist"), gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+  const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+  const FS = `precision highp float;uniform vec2 R,O;uniform float T,rd,F,V,S;uniform vec3 A,B;
+  float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float b(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+  float d(vec2 q){vec2 w=vec2(b(q*1.7+vec2(S,-T*.10)),b(q*1.7+vec2(5.2,1.3+S-T*.08)));vec2 w2=vec2(b(q*1.9+w*1.9+vec2(1.7,9.2)-T*.05),b(q*1.9+w*1.9+vec2(8.3,2.8)+T*.04));float f=b(q*1.5+w2*1.7+vec2(-V*T,T*.10));
+    vec2 k=q*vec2(1.,.86)+vec2(-V*T*.35,.05*T*.6)+(w-.5)*.42;float e=1.-smoothstep(rd*.18,rd,length(k));return smoothstep(.30,.78,f+e*.22)*e;}
+  void main(){vec2 u=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y;vec2 q=u-vec2(O.x*R.x/R.y,O.y);float a=d(q);float l=d(q+vec2(-.022,-.030));float s=clamp(.62+(a-l)*2.4,0.,1.);vec3 c=mix(B,A,s);float al=clamp(a*F,0.,1.);gl_FragColor=vec4(c*al,al);}`;
+  let U = null; if (gl) { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
+    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p); gl.useProgram(p); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    U = Object.fromEntries("R,O,T,rd,F,V,S,A,B".split(",").map((k) => [k, gl.getUniformLocation(p, k)])); gl.viewport(0, 0, cv.width, cv.height); }
+  const sp = document.getElementById("spark").getContext("2d"), seed = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function desenha(t) {
+    const mix = (k, t) => { if (!Array.isArray(k)) return hex(k); let v = hex(k[0][1]); for (let i = 1; i < k.length; i++) { const p = Math.max(0, Math.min(1, (t - k[i][0] + .25) / .5)), e = p * p * (3 - 2 * p), n = hex(k[i][1]); v = v.map((x, j) => x + (n[j] - x) * e); } return v; };
+    const c = C.find((x) => t >= x[0] - 1e-4 && t < x[1] - 1e-4); cv.style.opacity = c ? 1 : 0;
+    if (c && gl) { const p = Math.min(1, (t - c[0]) / (c[1] - c[0])), e = 1 - Math.pow(1 - p, 1.7); cv.style.zIndex = c[9] ? 5 : 1; gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.O, c[2], c[3]); gl.uniform1f(U.T, c[10] + t - c[0]); gl.uniform1f(U.rd, c[4] + (c[5] - c[4]) * e); gl.uniform1f(U.F, c[8]); gl.uniform1f(U.V, c[11]); gl.uniform1f(U.S, 3.1); gl.uniform3fv(U.A, mix(c[6], t)); gl.uniform3fv(U.B, mix(c[7], t)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    sp.clearRect(0, 0, 1080, 1920); if (t >= 41.9) return; const esc = t < 6.8 || (t >= 26.7667 && t < 36.0667), N = esc ? 70 : t >= 36.0667 ? 46 : 26;
+    for (let i = 0; i < N; i++) { const v = 18 + 46 * seed(i, 1), y = 1980 - ((seed(i, 2) * 2060 + v * (t + 9)) % 2060), x = seed(i, 3) * 1080 + 26 * Math.sin(t * (.4 + seed(i, 4)) + i), r = 1.6 + 4.2 * Math.pow(seed(i, 5), 2.4), a = (.35 + .65 * Math.pow(.5 + .5 * Math.sin(t * (1.2 + 2.2 * seed(i, 6)) + i * 2.1), 2)) * (esc ? .85 : .6);
+      const g = sp.createRadialGradient(x, y, 0, x, y, r * 3.2), cor = esc ? "255,226,160" : "196,150,74"; g.addColorStop(0, `rgba(${cor},${a})`); g.addColorStop(.3, `rgba(${cor},${a * .55})`); g.addColorStop(1, `rgba(${cor},0)`); sp.fillStyle = g; sp.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); }
+  }
+  window.addEventListener("hf-seek", (e) => desenha(e.detail.time)); desenha(0);
+})();
+</script>
+</div>
+</body>
+</html>
