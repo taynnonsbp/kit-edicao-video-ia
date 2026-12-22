@@ -1,12 +1,12 @@
 # Personagem da Oud Club (caricatura da apresentadora)
 
-Desenho em SVG por partes, feito a partir do vídeo do vale-presente (2026-12-18). Usar nos vídeos **explicativos**.
+Usar nos vídeos **explicativos**. Estado em 2026-12-22:
 
-- Código: `personagem.js`. `personagem({ pose, boca, olhos, sobrancelha, inclina, olhar, balanco })` devolve o SVG com fundo transparente.
-- Poses: acenar, apontar, perfume, vale, explicar, pensar.
-- Bocas: sorriso, fechada, a, e, o, m, f. Olhos: aberto, meio, piscada, feliz.
-- Fala: use o tempo por palavra da transcrição e troque a boca pelas letras (a→a, e/i→e, o/u→o, m/b/p→m, f/v→f).
-- Vida: piscar a cada 1,5–3 s, balançar a cabeça ±3° e o cabelo um pouco atrasado; trocar de pose na palavra exata.
-- Traços que não mudam: cabelo liso preso, rabo cacheado com pontas loiras, argolas duplas, correntinha, camiseta branca
-  de manga soltinha, relógio preto e tatuagem no mesmo braço.
-- Um personagem por página: os ids do SVG são fixos (para vários ao mesmo tempo, use cada um em `<img>`).
+- `personagem.js` (desenho 2D em SVG): **recusado** ("deixe mais real, menos 2D"). Modelagem 3D na mão: também recusada.
+- Caminho que funcionou: editar um quadro real do vídeo do vale-presente (0,4 s, sem legenda) com
+  `OpenVINO/FLUX.2-klein-4B-int4-ov` + `openvino-genai` (roda na CPU, ~75 s por imagem de 576×768, 4 passos).
+- Opções enviadas (ramo `entregas/2026-12-22-oud-club-caricatura`): A cinema 3D, B ilustração, C 3D caricata, D massinha.
+  **Aguardando escolha.** Não usar versão com cara de foto: tem que parecer personagem.
+- Manter sempre: rosto oval, testa alta, olhos castanhos, cabelo castanho-escuro preso em rabo cacheado com pontas loiras,
+  argolas e corrente douradas, camiseta branca de manga soltinha, relógio preto.
+- Voz: pedido para usar a voz dela nos vídeos ilustrativos. Só clonar no ElevenLabs com a autorização dela confirmada.
